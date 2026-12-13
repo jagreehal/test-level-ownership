@@ -22,6 +22,19 @@ The travel-concierge app provides three examples:
   transitions; `TravellersTable.test.tsx` checks its copied controls. Playwright
   covers scope and navigation without another table-mechanics suite.
 
+## Install the agent skill
+
+[![skills.sh](https://skills.sh/b/jagreehal/test-level-ownership)](https://skills.sh/jagreehal/test-level-ownership)
+
+[`choose-test-level`](skills/choose-test-level/SKILL.md) gives your coding agent
+these placement rules. It reads your repository's test tools and paths first, then
+assigns each claim to one of your levels and names the failure that claim's test
+catches.
+
+```bash
+npx skills add jagreehal/test-level-ownership --skill choose-test-level
+```
+
 ## Who writes these tests
 
 Coding agents mean anyone who knows how the software should behave can now write a test.

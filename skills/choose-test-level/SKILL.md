@@ -15,7 +15,12 @@ Assign one owner to each atomic claim.
 
 ## Rules
 
-- Choose the shallowest level that proves the claim.
+- Each additional test must catch a distinct, plausible failure. Name that
+  failure for every claim.
+- Choose the cheapest level that gives reliable evidence over the life of the
+  code. In most repositories that is the shallowest level.
+- Keep a broader test when the extraction needed to move it down would exist
+  only for the test. A test that survives refactoring can cost less to keep.
 - Split a capability across levels only when each level proves a distinct claim
   at a distinct seam.
 - Assertions establish ownership. A case without assertions documents behaviour.
@@ -44,8 +49,10 @@ Assign one owner to each atomic claim.
 | End-to-end | Real application wiring, navigation, browser/platform behaviour, or a journey across surfaces |
 
 Use the repository's own label, runner, and path for the chosen shape. If two
-shapes fit the same claim, choose the shallower one. If none fits, split the
-claim or name the missing harness instead of moving the assertion upward.
+shapes fit the same claim, choose the shallower one unless the deeper test
+catches a failure the shallower one misses. If none fits, split the claim or
+name the missing harness. Move an assertion up only when you can name the
+failure the lower level cannot catch.
 
 Before classifying an index-page, trust-boundary, or browser-timing case, read
 [`references/decision-examples.md`](references/decision-examples.md).
@@ -55,6 +62,7 @@ Before classifying an index-page, trust-boundary, or browser-timing case, read
    - **Claim:** one observable behaviour
    - **Level:** repository label and generic test shape
    - **Why:** the seam this level owns
+   - **Catches:** the plausible failure this test detects and no other listed test does
    - **Place:** detected file or directory
    - **Avoid duplicating:** the overlapping assertion and level
 
@@ -64,3 +72,4 @@ Before classifying an index-page, trust-boundary, or browser-timing case, read
 - Each claim names one owner and one detected placement.
 - Each claim under a shared capability names a different seam.
 - Each block names the higher-cost duplicate to omit.
+- Each block names a failure that no other listed test would catch.
