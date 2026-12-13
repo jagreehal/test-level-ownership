@@ -1,0 +1,187 @@
+{
+  "skills": {
+    "build-tested-components": {
+      "commit": "d1bbd0f3ecc88a82bc9726b8a6bd3b2844872919",
+      "computedHash": "3d4a8b3b010a7deefeffea03a392a86d5b54c6cad1a62ee6aa8450b4cf9ffe24",
+      "skillPath": "skills/build-tested-components/SKILL.md",
+      "source": "jagreehal/playwright-cookbook",
+      "sourceType": "github"
+    },
+    "playwright-agentic-testing": {
+      "commit": "d1bbd0f3ecc88a82bc9726b8a6bd3b2844872919",
+      "computedHash": "caee3626949e509b1cd51af930f878afcb8fc60d0f029ea1c9972a3b31566ad1",
+      "skillPath": "skills/playwright-agentic-testing/SKILL.md",
+      "source": "jagreehal/playwright-cookbook",
+      "sourceType": "github"
+    },
+    "playwright-architecture": {
+      "commit": "d1bbd0f3ecc88a82bc9726b8a6bd3b2844872919",
+      "computedHash": "47460cc44b8f0ca640069fc62e84fc11a63760ac3a212e80613b1a0540d78907",
+      "skillPath": "skills/playwright-architecture/SKILL.md",
+      "source": "jagreehal/playwright-cookbook",
+      "sourceType": "github"
+    },
+    "playwright-assertions": {
+      "commit": "d1bbd0f3ecc88a82bc9726b8a6bd3b2844872919",
+      "computedHash": "47a0a8d75aa996fad1c9e80770e19e595261c1222c4396749a8cf95af7a9793c",
+      "skillPath": "skills/playwright-assertions/SKILL.md",
+      "source": "jagreehal/playwright-cookbook",
+      "sourceType": "github"
+    },
+    "playwright-auth": {
+      "commit": "d1bbd0f3ecc88a82bc9726b8a6bd3b2844872919",
+      "computedHash": "c08c5960cb8c219de0a75be608e81dd152e6f075b5572dfcf2dc994784b9cc54",
+      "skillPath": "skills/playwright-auth/SKILL.md",
+      "source": "jagreehal/playwright-cookbook",
+      "sourceType": "github"
+    },
+    "playwright-ci": {
+      "commit": "d1bbd0f3ecc88a82bc9726b8a6bd3b2844872919",
+      "computedHash": "6b8c15b922788a1020e863ad9f0e9c6e2a6949758dcbaa376e6d2847410fcd3a",
+      "skillPath": "skills/playwright-ci/SKILL.md",
+      "source": "jagreehal/playwright-cookbook",
+      "sourceType": "github"
+    },
+    "playwright-components": {
+      "commit": "d1bbd0f3ecc88a82bc9726b8a6bd3b2844872919",
+      "computedHash": "3b8d608a894696a071e69569e0310c6ef08650bab0eb35166670b8c290f30dc6",
+      "skillPath": "skills/playwright-components/SKILL.md",
+      "source": "jagreehal/playwright-cookbook",
+      "sourceType": "github"
+    },
+    "playwright-config": {
+      "commit": "d1bbd0f3ecc88a82bc9726b8a6bd3b2844872919",
+      "computedHash": "8583b459caa529304e16f1455fc1c9f1384e603dc5d5e0200f6f06e9fde4edb3",
+      "skillPath": "skills/playwright-config/SKILL.md",
+      "source": "jagreehal/playwright-cookbook",
+      "sourceType": "github"
+    },
+    "playwright-debugging": {
+      "commit": "d1bbd0f3ecc88a82bc9726b8a6bd3b2844872919",
+      "computedHash": "3fa968a35f012e7c6e59ec9e106e859f343a9cac1ce1de1a1bb1f6b504675bf6",
+      "skillPath": "skills/playwright-debugging/SKILL.md",
+      "source": "jagreehal/playwright-cookbook",
+      "sourceType": "github"
+    },
+    "playwright-error-observability": {
+      "commit": "d1bbd0f3ecc88a82bc9726b8a6bd3b2844872919",
+      "computedHash": "b7074a8b19bf3c323c03eb12f0232c32012152ec8b291db751789836c940403a",
+      "skillPath": "skills/playwright-error-observability/SKILL.md",
+      "source": "jagreehal/playwright-cookbook",
+      "sourceType": "github"
+    },
+    "playwright-executable-stories": {
+      "commit": "d1bbd0f3ecc88a82bc9726b8a6bd3b2844872919",
+      "computedHash": "d06cbef07978d2f93f4b108ea8296e3650ad4ce4b19905e51d638833ada830e1",
+      "skillPath": "skills/playwright-executable-stories/SKILL.md",
+      "source": "jagreehal/playwright-cookbook",
+      "sourceType": "github"
+    },
+    "playwright-fixtures": {
+      "commit": "d1bbd0f3ecc88a82bc9726b8a6bd3b2844872919",
+      "computedHash": "4cb7cb8fcce69a45786ca99d4c6512407afd3f0f9f31b9f470b27fb9ef701162",
+      "skillPath": "skills/playwright-fixtures/SKILL.md",
+      "source": "jagreehal/playwright-cookbook",
+      "sourceType": "github"
+    },
+    "playwright-flows": {
+      "commit": "d1bbd0f3ecc88a82bc9726b8a6bd3b2844872919",
+      "computedHash": "70fabf085f260ddcf6198d32b9c26e694ed8cd4e31162e2fce701dfec01cf9e6",
+      "skillPath": "skills/playwright-flows/SKILL.md",
+      "source": "jagreehal/playwright-cookbook",
+      "sourceType": "github"
+    },
+    "playwright-i18n": {
+      "commit": "d1bbd0f3ecc88a82bc9726b8a6bd3b2844872919",
+      "computedHash": "7b4a5b6b66952c5bfb9e24c99a464d8af92ea59306bc3630f6127ac4e4820c6e",
+      "skillPath": "skills/playwright-i18n/SKILL.md",
+      "source": "jagreehal/playwright-cookbook",
+      "sourceType": "github"
+    },
+    "playwright-interactions": {
+      "commit": "d1bbd0f3ecc88a82bc9726b8a6bd3b2844872919",
+      "computedHash": "cef9b0baf1e4735f5769abc7a0d5736d8988a4336ec6e50d2865f39002821665",
+      "skillPath": "skills/playwright-interactions/SKILL.md",
+      "source": "jagreehal/playwright-cookbook",
+      "sourceType": "github"
+    },
+    "playwright-locators": {
+      "commit": "d1bbd0f3ecc88a82bc9726b8a6bd3b2844872919",
+      "computedHash": "13fdf619cd01140fdf163d3e94d1672167c753560b8f52bd4eacb4c0f2769199",
+      "skillPath": "skills/playwright-locators/SKILL.md",
+      "source": "jagreehal/playwright-cookbook",
+      "sourceType": "github"
+    },
+    "playwright-network-mocking": {
+      "commit": "d1bbd0f3ecc88a82bc9726b8a6bd3b2844872919",
+      "computedHash": "5345dc731401802cfa91bc0eb79c36ef45d0b2de899654064f697e3fb3fbca52",
+      "skillPath": "skills/playwright-network-mocking/SKILL.md",
+      "source": "jagreehal/playwright-cookbook",
+      "sourceType": "github"
+    },
+    "playwright-page-objects": {
+      "commit": "d1bbd0f3ecc88a82bc9726b8a6bd3b2844872919",
+      "computedHash": "679e36ffd09a2d26810807c2c636fab9934d699f2ebf346cf0678046a149520c",
+      "skillPath": "skills/playwright-page-objects/SKILL.md",
+      "source": "jagreehal/playwright-cookbook",
+      "sourceType": "github"
+    },
+    "playwright-projects-tags": {
+      "commit": "d1bbd0f3ecc88a82bc9726b8a6bd3b2844872919",
+      "computedHash": "35829756aa8270ef204e4115d45f78f5c2d0ec903594520c2efa17c485cc478d",
+      "skillPath": "skills/playwright-projects-tags/SKILL.md",
+      "source": "jagreehal/playwright-cookbook",
+      "sourceType": "github"
+    },
+    "playwright-reliability": {
+      "commit": "d1bbd0f3ecc88a82bc9726b8a6bd3b2844872919",
+      "computedHash": "71a0453adb6c525db9069421d71f1b345e92cdeab35f75f32a2029d239886018",
+      "skillPath": "skills/playwright-reliability/SKILL.md",
+      "source": "jagreehal/playwright-cookbook",
+      "sourceType": "github"
+    },
+    "playwright-shadcn": {
+      "commit": "d1bbd0f3ecc88a82bc9726b8a6bd3b2844872919",
+      "computedHash": "8f3d83ef3e540374da2d06a10163c54a6ec989eac3f1c9ce87050aba97ee9a45",
+      "skillPath": "skills/playwright-shadcn/SKILL.md",
+      "source": "jagreehal/playwright-cookbook",
+      "sourceType": "github"
+    },
+    "playwright-test-data": {
+      "commit": "d1bbd0f3ecc88a82bc9726b8a6bd3b2844872919",
+      "computedHash": "31f228e4e3b3a8448d0fb717522388dc9ae50a5b9b0d470bdd6cb0de2bf9da3d",
+      "skillPath": "skills/playwright-test-data/SKILL.md",
+      "source": "jagreehal/playwright-cookbook",
+      "sourceType": "github"
+    },
+    "playwright-test-isolation": {
+      "commit": "d1bbd0f3ecc88a82bc9726b8a6bd3b2844872919",
+      "computedHash": "88a8654215e0d6cc3e0b2d9bbbca664677a086a272d9b3fb9c6e3eafa5974e07",
+      "skillPath": "skills/playwright-test-isolation/SKILL.md",
+      "source": "jagreehal/playwright-cookbook",
+      "sourceType": "github"
+    },
+    "playwright-testid-strategy": {
+      "commit": "d1bbd0f3ecc88a82bc9726b8a6bd3b2844872919",
+      "computedHash": "502477d942193565274728a5ccbaef1d47606e3a521a4d0528c02fae6734377f",
+      "skillPath": "skills/playwright-testid-strategy/SKILL.md",
+      "source": "jagreehal/playwright-cookbook",
+      "sourceType": "github"
+    },
+    "playwright-visual-regression": {
+      "commit": "d1bbd0f3ecc88a82bc9726b8a6bd3b2844872919",
+      "computedHash": "4e12e93cd362c16efeec93bf2e77fc93abadb26284c4e43530187f93788f4619",
+      "skillPath": "skills/playwright-visual-regression/SKILL.md",
+      "source": "jagreehal/playwright-cookbook",
+      "sourceType": "github"
+    },
+    "playwright-webmcp": {
+      "commit": "d1bbd0f3ecc88a82bc9726b8a6bd3b2844872919",
+      "computedHash": "08d3960565eed6ede28b26422654866761d0b3d3b2b66851f4450ea0595ac787",
+      "skillPath": "skills/playwright-webmcp/SKILL.md",
+      "source": "jagreehal/playwright-cookbook",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

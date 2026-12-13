@@ -1,0 +1,1044 @@
+{
+  ".storybook/main.ts": {
+    "anti-slop/require-readable-spacing": {
+      "count": 1
+    }
+  },
+  ".storybook/preview.tsx": {
+    "anti-slop/require-readable-spacing": {
+      "count": 1
+    },
+    "typescript/no-unsafe-assignment": {
+      "count": 1
+    }
+  },
+  "e2e/a11y.ts": {
+    "anti-slop/require-readable-spacing": {
+      "count": 2
+    },
+    "import/consistent-type-specifier-style": {
+      "count": 2
+    },
+    "import/no-named-as-default": {
+      "count": 1
+    },
+    "typescript/explicit-module-boundary-types": {
+      "count": 1
+    }
+  },
+  "e2e/full/bookings.story.spec.ts": {
+    "anti-slop/require-readable-spacing": {
+      "count": 2
+    }
+  },
+  "e2e/helpers.ts": {
+    "import/consistent-type-specifier-style": {
+      "count": 1
+    },
+    "typescript/array-type": {
+      "count": 1
+    },
+    "typescript/explicit-module-boundary-types": {
+      "count": 3
+    }
+  },
+  "e2e/pages/bookings-index.page.ts": {
+    "typescript/explicit-module-boundary-types": {
+      "count": 6
+    },
+    "typescript/strict-boolean-expressions": {
+      "count": 1
+    }
+  },
+  "e2e/pages/travellers-index.page.ts": {
+    "typescript/explicit-module-boundary-types": {
+      "count": 4
+    },
+    "typescript/strict-boolean-expressions": {
+      "count": 1
+    }
+  },
+  "e2e/record-replay/chat.story.spec.ts": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "playwright.config.ts": {
+    "typescript/strict-boolean-expressions": {
+      "count": 1
+    }
+  },
+  "scripts/record-fixtures.ts": {
+    "anti-slop/require-readable-spacing": {
+      "count": 5
+    },
+    "anti-slop/require-safety-comment-for-type-assertion": {
+      "count": 1
+    },
+    "curly": {
+      "count": 2
+    },
+    "import/consistent-type-specifier-style": {
+      "count": 2
+    },
+    "no-console": {
+      "count": 2
+    },
+    "no-promise-executor-return": {
+      "count": 2
+    },
+    "typescript/array-type": {
+      "count": 1
+    },
+    "typescript/consistent-type-imports": {
+      "count": 1
+    },
+    "typescript/no-unnecessary-type-assertion": {
+      "count": 1
+    },
+    "typescript/no-unsafe-argument": {
+      "count": 2
+    },
+    "typescript/strict-boolean-expressions": {
+      "count": 2
+    },
+    "typescript/use-unknown-in-catch-callback-variable": {
+      "count": 1
+    },
+    "unicorn/prefer-top-level-await": {
+      "count": 1
+    }
+  },
+  "src/client/Chat.stories.tsx": {
+    "anti-slop/require-readable-spacing": {
+      "count": 1
+    },
+    "typescript/no-non-null-assertion": {
+      "count": 1
+    }
+  },
+  "src/client/Chat.tsx": {
+    "anti-slop/require-readable-spacing": {
+      "count": 3
+    },
+    "anti-slop/require-safety-comment-for-type-assertion": {
+      "count": 1
+    },
+    "import/consistent-type-specifier-style": {
+      "count": 3
+    },
+    "typescript/explicit-module-boundary-types": {
+      "count": 1
+    },
+    "typescript/no-deprecated": {
+      "count": 1
+    },
+    "typescript/no-unnecessary-type-assertion": {
+      "count": 1
+    }
+  },
+  "src/client/ViewerSwitcher.tsx": {
+    "eqeqeq": {
+      "count": 1
+    },
+    "typescript/explicit-module-boundary-types": {
+      "count": 1
+    },
+    "typescript/no-deprecated": {
+      "count": 2
+    }
+  },
+  "src/client/bookings-client.ts": {
+    "anti-slop/require-readable-spacing": {
+      "count": 1
+    }
+  },
+  "src/client/components/BookingToolPart.stories.tsx": {
+    "anti-slop/require-readable-spacing": {
+      "count": 1
+    },
+    "anti-slop/require-safety-comment-for-type-assertion": {
+      "count": 3
+    }
+  },
+  "src/client/components/BookingsTable.harness.tsx": {
+    "anti-slop/require-readable-spacing": {
+      "count": 3
+    },
+    "anti-slop/require-safety-comment-for-type-assertion": {
+      "count": 1
+    },
+    "import/consistent-type-specifier-style": {
+      "count": 3
+    },
+    "typescript/array-type": {
+      "count": 1
+    },
+    "typescript/explicit-module-boundary-types": {
+      "count": 1
+    },
+    "typescript/no-unsafe-type-assertion": {
+      "count": 1
+    }
+  },
+  "src/client/components/BookingsTable.stories.tsx": {
+    "anti-slop/require-readable-spacing": {
+      "count": 1
+    }
+  },
+  "src/client/components/BookingsTable.test.tsx": {
+    "unicorn/consistent-function-scoping": {
+      "count": 1
+    }
+  },
+  "src/client/components/BookingsTable.tsx": {
+    "anti-slop/require-readable-spacing": {
+      "count": 1
+    },
+    "curly": {
+      "count": 1
+    },
+    "eqeqeq": {
+      "count": 1
+    },
+    "import/consistent-type-specifier-style": {
+      "count": 4
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "typescript/array-type": {
+      "count": 2
+    },
+    "typescript/explicit-module-boundary-types": {
+      "count": 1
+    },
+    "typescript/no-deprecated": {
+      "count": 2
+    },
+    "unicorn/no-array-callback-reference": {
+      "count": 1
+    }
+  },
+  "src/client/components/TravellersTable.test.tsx": {
+    "anti-slop/require-readable-spacing": {
+      "count": 2
+    },
+    "anti-slop/require-safety-comment-for-type-assertion": {
+      "count": 1
+    },
+    "import/consistent-type-specifier-style": {
+      "count": 2
+    },
+    "typescript/no-unsafe-type-assertion": {
+      "count": 1
+    }
+  },
+  "src/client/components/TravellersTable.tsx": {
+    "anti-slop/require-readable-spacing": {
+      "count": 1
+    },
+    "curly": {
+      "count": 1
+    },
+    "eqeqeq": {
+      "count": 1
+    },
+    "import/consistent-type-specifier-style": {
+      "count": 2
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "typescript/array-type": {
+      "count": 2
+    },
+    "typescript/explicit-module-boundary-types": {
+      "count": 1
+    },
+    "typescript/no-deprecated": {
+      "count": 2
+    },
+    "unicorn/no-array-callback-reference": {
+      "count": 1
+    }
+  },
+  "src/client/components/WeatherToolPart.stories.tsx": {
+    "anti-slop/require-readable-spacing": {
+      "count": 1
+    },
+    "anti-slop/require-safety-comment-for-type-assertion": {
+      "count": 3
+    }
+  },
+  "src/client/components/chat-tool-parts.tsx": {
+    "typescript/explicit-module-boundary-types": {
+      "count": 2
+    }
+  },
+  "src/client/main.tsx": {
+    "curly": {
+      "count": 1
+    },
+    "typescript/no-floating-promises": {
+      "count": 1
+    },
+    "typescript/no-non-null-assertion": {
+      "count": 1
+    },
+    "unicorn/prefer-top-level-await": {
+      "count": 1
+    }
+  },
+  "src/client/router.tsx": {
+    "typescript/explicit-module-boundary-types": {
+      "count": 1
+    }
+  },
+  "src/client/routes/__root.tsx": {
+    "anti-slop/require-readable-spacing": {
+      "count": 1
+    },
+    "unicorn/prefer-top-level-await": {
+      "count": 1
+    }
+  },
+  "src/client/routes/bookings.$bookingId.tsx": {
+    "anti-slop/require-readable-spacing": {
+      "count": 2
+    },
+    "curly": {
+      "count": 1
+    },
+    "typescript/only-throw-error": {
+      "count": 1
+    }
+  },
+  "src/client/routes/bookings.index.tsx": {
+    "anti-slop/require-readable-spacing": {
+      "count": 3
+    },
+    "anti-slop/require-safety-comment-for-type-assertion": {
+      "count": 1
+    },
+    "import/consistent-type-specifier-style": {
+      "count": 1
+    },
+    "typescript/no-floating-promises": {
+      "count": 1
+    },
+    "typescript/no-unsafe-type-assertion": {
+      "count": 1
+    },
+    "typescript/strict-boolean-expressions": {
+      "count": 1
+    }
+  },
+  "src/client/routes/bookings.tsx": {
+    "unicorn/prefer-top-level-await": {
+      "count": 1
+    }
+  },
+  "src/client/routes/travellers.index.tsx": {
+    "anti-slop/require-readable-spacing": {
+      "count": 3
+    },
+    "anti-slop/require-safety-comment-for-type-assertion": {
+      "count": 1
+    },
+    "import/consistent-type-specifier-style": {
+      "count": 1
+    },
+    "typescript/no-floating-promises": {
+      "count": 1
+    },
+    "typescript/no-unsafe-type-assertion": {
+      "count": 1
+    },
+    "typescript/strict-boolean-expressions": {
+      "count": 1
+    }
+  },
+  "src/client/routes/travellers.tsx": {
+    "unicorn/prefer-top-level-await": {
+      "count": 1
+    }
+  },
+  "src/client/travellers-client.ts": {
+    "anti-slop/require-readable-spacing": {
+      "count": 1
+    }
+  },
+  "src/components/ai-elements/code-block.tsx": {
+    "anti-slop/require-readable-spacing": {
+      "count": 11
+    },
+    "anti-slop/require-safety-comment-for-type-assertion": {
+      "count": 3
+    },
+    "no-console": {
+      "count": 1
+    },
+    "typescript/array-type": {
+      "count": 6
+    },
+    "typescript/explicit-module-boundary-types": {
+      "count": 13
+    },
+    "typescript/no-unnecessary-condition": {
+      "count": 3
+    },
+    "typescript/no-unnecessary-type-assertion": {
+      "count": 1
+    },
+    "typescript/no-unsafe-type-assertion": {
+      "count": 2
+    },
+    "typescript/strict-boolean-expressions": {
+      "count": 7
+    },
+    "typescript/use-unknown-in-catch-callback-variable": {
+      "count": 1
+    }
+  },
+  "src/components/ai-elements/conversation.tsx": {
+    "anti-slop/require-readable-spacing": {
+      "count": 1
+    },
+    "typescript/array-type": {
+      "count": 2
+    },
+    "typescript/explicit-module-boundary-types": {
+      "count": 5
+    },
+    "typescript/no-floating-promises": {
+      "count": 1
+    },
+    "typescript/strict-boolean-expressions": {
+      "count": 1
+    }
+  },
+  "src/components/ai-elements/message.tsx": {
+    "anti-slop/require-readable-spacing": {
+      "count": 3
+    },
+    "anti-slop/require-safety-comment-for-type-assertion": {
+      "count": 1
+    },
+    "no-unused-vars": {
+      "count": 1
+    },
+    "typescript/array-type": {
+      "count": 3
+    },
+    "typescript/explicit-module-boundary-types": {
+      "count": 11
+    },
+    "typescript/no-unsafe-argument": {
+      "count": 1
+    },
+    "typescript/no-unsafe-assignment": {
+      "count": 1
+    },
+    "typescript/no-unsafe-member-access": {
+      "count": 1
+    },
+    "typescript/no-unsafe-return": {
+      "count": 1
+    },
+    "typescript/no-unsafe-type-assertion": {
+      "count": 1
+    },
+    "typescript/prefer-nullish-coalescing": {
+      "count": 1
+    },
+    "typescript/strict-boolean-expressions": {
+      "count": 2
+    }
+  },
+  "src/components/ai-elements/prompt-input.tsx": {
+    "anti-slop/no-runtime-typeof": {
+      "count": 9
+    },
+    "anti-slop/require-readable-spacing": {
+      "count": 79
+    },
+    "anti-slop/require-safety-comment-for-type-assertion": {
+      "count": 3
+    },
+    "complexity": {
+      "count": 3
+    },
+    "no-unused-vars": {
+      "count": 2
+    },
+    "typescript/array-type": {
+      "count": 15
+    },
+    "typescript/ban-ts-comment": {
+      "count": 1
+    },
+    "typescript/explicit-module-boundary-types": {
+      "count": 39
+    },
+    "typescript/no-deprecated": {
+      "count": 3
+    },
+    "typescript/no-misused-promises": {
+      "count": 1
+    },
+    "typescript/no-unnecessary-condition": {
+      "count": 11
+    },
+    "typescript/no-unsafe-assignment": {
+      "count": 2
+    },
+    "typescript/no-unsafe-type-assertion": {
+      "count": 3
+    },
+    "typescript/return-await": {
+      "count": 1
+    },
+    "typescript/strict-boolean-expressions": {
+      "count": 17
+    },
+    "unicorn/no-array-callback-reference": {
+      "count": 2
+    },
+    "unicorn/prefer-add-event-listener": {
+      "count": 3
+    }
+  },
+  "src/components/ai-elements/suggestion.tsx": {
+    "typescript/explicit-module-boundary-types": {
+      "count": 2
+    },
+    "typescript/prefer-nullish-coalescing": {
+      "count": 1
+    },
+    "typescript/strict-boolean-expressions": {
+      "count": 1
+    }
+  },
+  "src/components/ai-elements/tool.tsx": {
+    "anti-slop/no-runtime-typeof": {
+      "count": 2
+    },
+    "anti-slop/require-safety-comment-for-type-assertion": {
+      "count": 1
+    },
+    "typescript/explicit-module-boundary-types": {
+      "count": 6
+    },
+    "typescript/no-unsafe-type-assertion": {
+      "count": 1
+    },
+    "typescript/strict-boolean-expressions": {
+      "count": 5
+    }
+  },
+  "src/components/ui/badge.tsx": {
+    "import/consistent-type-specifier-style": {
+      "count": 1
+    },
+    "typescript/explicit-module-boundary-types": {
+      "count": 1
+    }
+  },
+  "src/components/ui/button-group.tsx": {
+    "import/consistent-type-specifier-style": {
+      "count": 1
+    },
+    "typescript/explicit-module-boundary-types": {
+      "count": 3
+    }
+  },
+  "src/components/ui/button.tsx": {
+    "import/consistent-type-specifier-style": {
+      "count": 3
+    },
+    "typescript/explicit-module-boundary-types": {
+      "count": 2
+    }
+  },
+  "src/components/ui/collapsible.tsx": {
+    "import/consistent-type-specifier-style": {
+      "count": 3
+    },
+    "typescript/explicit-module-boundary-types": {
+      "count": 3
+    }
+  },
+  "src/components/ui/command.tsx": {
+    "anti-slop/no-runtime-typeof": {
+      "count": 1
+    },
+    "anti-slop/require-readable-spacing": {
+      "count": 1
+    },
+    "import/consistent-type-specifier-style": {
+      "count": 6
+    },
+    "typescript/explicit-module-boundary-types": {
+      "count": 9
+    },
+    "typescript/prefer-nullish-coalescing": {
+      "count": 3
+    },
+    "typescript/strict-boolean-expressions": {
+      "count": 3
+    }
+  },
+  "src/components/ui/dialog.tsx": {
+    "import/consistent-type-specifier-style": {
+      "count": 3
+    },
+    "typescript/explicit-module-boundary-types": {
+      "count": 8
+    }
+  },
+  "src/components/ui/dropdown-menu.tsx": {
+    "anti-slop/no-runtime-typeof": {
+      "count": 2
+    },
+    "anti-slop/require-readable-spacing": {
+      "count": 2
+    },
+    "import/consistent-type-specifier-style": {
+      "count": 2
+    },
+    "typescript/explicit-module-boundary-types": {
+      "count": 11
+    }
+  },
+  "src/components/ui/hover-card.tsx": {
+    "anti-slop/no-unsafe-dictionary-type": {
+      "count": 1
+    },
+    "typescript/explicit-module-boundary-types": {
+      "count": 3
+    }
+  },
+  "src/components/ui/input-group.tsx": {
+    "anti-slop/require-readable-spacing": {
+      "count": 1
+    },
+    "anti-slop/require-safety-comment-for-type-assertion": {
+      "count": 1
+    },
+    "import/consistent-type-specifier-style": {
+      "count": 2
+    },
+    "typescript/explicit-module-boundary-types": {
+      "count": 6
+    },
+    "typescript/no-unsafe-type-assertion": {
+      "count": 1
+    }
+  },
+  "src/components/ui/input.tsx": {
+    "typescript/explicit-module-boundary-types": {
+      "count": 1
+    }
+  },
+  "src/components/ui/scroll-area.tsx": {
+    "typescript/explicit-module-boundary-types": {
+      "count": 1
+    }
+  },
+  "src/components/ui/select.tsx": {
+    "anti-slop/no-runtime-typeof": {
+      "count": 2
+    },
+    "import/consistent-type-specifier-style": {
+      "count": 5
+    },
+    "typescript/explicit-module-boundary-types": {
+      "count": 12
+    }
+  },
+  "src/components/ui/separator.tsx": {
+    "typescript/explicit-module-boundary-types": {
+      "count": 1
+    }
+  },
+  "src/components/ui/spinner.tsx": {
+    "typescript/explicit-module-boundary-types": {
+      "count": 1
+    }
+  },
+  "src/components/ui/textarea.tsx": {
+    "typescript/explicit-module-boundary-types": {
+      "count": 1
+    }
+  },
+  "src/components/ui/tooltip.tsx": {
+    "anti-slop/require-safety-comment-for-type-assertion": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 2
+    },
+    "typescript/explicit-module-boundary-types": {
+      "count": 3
+    },
+    "typescript/no-unsafe-type-assertion": {
+      "count": 1
+    }
+  },
+  "src/lib/bookings.ts": {
+    "anti-slop/no-runtime-typeof": {
+      "count": 2
+    },
+    "anti-slop/require-readable-spacing": {
+      "count": 8
+    },
+    "curly": {
+      "count": 2
+    },
+    "typescript/array-type": {
+      "count": 8
+    },
+    "unicorn/no-array-sort": {
+      "count": 1
+    }
+  },
+  "src/lib/chat-surface.ts": {
+    "anti-slop/no-known-value-widening": {
+      "count": 8
+    },
+    "anti-slop/require-readable-spacing": {
+      "count": 10
+    },
+    "curly": {
+      "count": 7
+    }
+  },
+  "src/lib/list-index.ts": {
+    "anti-slop/require-readable-spacing": {
+      "count": 10
+    },
+    "anti-slop/require-safety-comment-for-type-assertion": {
+      "count": 1
+    },
+    "curly": {
+      "count": 8
+    },
+    "import/consistent-type-specifier-style": {
+      "count": 1
+    },
+    "sonarjs/cognitive-complexity": {
+      "count": 1
+    },
+    "typescript/array-type": {
+      "count": 4
+    }
+  },
+  "src/lib/messages.ts": {
+    "anti-slop/require-readable-spacing": {
+      "count": 1
+    },
+    "typescript/array-type": {
+      "count": 1
+    }
+  },
+  "src/lib/travellers.ts": {
+    "anti-slop/no-runtime-typeof": {
+      "count": 2
+    },
+    "anti-slop/require-readable-spacing": {
+      "count": 7
+    },
+    "curly": {
+      "count": 2
+    },
+    "typescript/array-type": {
+      "count": 6
+    },
+    "unicorn/no-array-sort": {
+      "count": 1
+    }
+  },
+  "src/lib/usage.ts": {
+    "anti-slop/require-readable-spacing": {
+      "count": 1
+    }
+  },
+  "src/lib/utils.ts": {
+    "import/consistent-type-specifier-style": {
+      "count": 1
+    },
+    "typescript/array-type": {
+      "count": 1
+    },
+    "typescript/explicit-module-boundary-types": {
+      "count": 1
+    }
+  },
+  "src/msw/handlers.ts": {
+    "anti-slop/require-readable-spacing": {
+      "count": 1
+    },
+    "import/consistent-type-specifier-style": {
+      "count": 1
+    },
+    "typescript/array-type": {
+      "count": 1
+    },
+    "typescript/explicit-module-boundary-types": {
+      "count": 1
+    },
+    "unicorn/no-useless-switch-case": {
+      "count": 1
+    }
+  },
+  "src/msw/ui-stream.ts": {
+    "anti-slop/no-known-value-widening": {
+      "count": 1
+    },
+    "anti-slop/no-unsafe-dictionary-type": {
+      "count": 1
+    },
+    "anti-slop/require-readable-spacing": {
+      "count": 3
+    },
+    "curly": {
+      "count": 2
+    },
+    "typescript/array-type": {
+      "count": 7
+    }
+  },
+  "src/server/agent.ts": {
+    "import/consistent-type-specifier-style": {
+      "count": 2
+    },
+    "typescript/explicit-module-boundary-types": {
+      "count": 2
+    }
+  },
+  "src/server/api.ts": {
+    "anti-slop/require-readable-spacing": {
+      "count": 7
+    },
+    "curly": {
+      "count": 2
+    },
+    "typescript/array-type": {
+      "count": 1
+    },
+    "unicorn/no-array-reverse": {
+      "count": 1
+    }
+  },
+  "src/server/bookings-store.ts": {
+    "anti-slop/no-known-value-widening": {
+      "count": 1
+    },
+    "anti-slop/require-readable-spacing": {
+      "count": 2
+    },
+    "curly": {
+      "count": 1
+    },
+    "import/consistent-type-specifier-style": {
+      "count": 4
+    },
+    "typescript/array-type": {
+      "count": 4
+    },
+    "typescript/strict-boolean-expressions": {
+      "count": 1
+    }
+  },
+  "src/server/logger.ts": {
+    "anti-slop/no-runtime-typeof": {
+      "count": 1
+    },
+    "anti-slop/no-unsafe-dictionary-type": {
+      "count": 4
+    },
+    "anti-slop/require-readable-spacing": {
+      "count": 2
+    },
+    "curly": {
+      "count": 3
+    },
+    "no-console": {
+      "count": 1
+    },
+    "typescript/no-unnecessary-condition": {
+      "count": 2
+    }
+  },
+  "src/server/node.ts": {
+    "anti-slop/require-readable-spacing": {
+      "count": 5
+    },
+    "import/no-named-as-default": {
+      "count": 1
+    },
+    "no-console": {
+      "count": 1
+    }
+  },
+  "src/server/router.ts": {
+    "anti-slop/require-readable-spacing": {
+      "count": 3
+    },
+    "import/consistent-type-specifier-style": {
+      "count": 1
+    },
+    "typescript/explicit-module-boundary-types": {
+      "count": 1
+    },
+    "typescript/strict-boolean-expressions": {
+      "count": 1
+    }
+  },
+  "src/tools/booking-tool.ts": {
+    "anti-slop/no-known-value-widening": {
+      "count": 1
+    },
+    "anti-slop/require-readable-spacing": {
+      "count": 2
+    },
+    "import/consistent-type-specifier-style": {
+      "count": 2
+    },
+    "typescript/require-await": {
+      "count": 1
+    }
+  },
+  "src/tools/index.ts": {
+    "anti-slop/require-readable-spacing": {
+      "count": 1
+    }
+  },
+  "src/tools/weather-tool.ts": {
+    "anti-slop/require-readable-spacing": {
+      "count": 5
+    },
+    "import/consistent-type-specifier-style": {
+      "count": 2
+    },
+    "typescript/no-unnecessary-condition": {
+      "count": 2
+    }
+  },
+  "tests/integration/bookings-api.msw.story.test.ts": {
+    "anti-slop/require-readable-spacing": {
+      "count": 3
+    },
+    "typescript/strict-boolean-expressions": {
+      "count": 1
+    },
+    "unicorn/consistent-function-scoping": {
+      "count": 1
+    },
+    "vitest/require-to-throw-message": {
+      "count": 1
+    }
+  },
+  "tests/integration/chat-agent.mock-model.story.test.ts": {
+    "anti-slop/require-readable-spacing": {
+      "count": 8
+    },
+    "typescript/no-deprecated": {
+      "count": 2
+    }
+  },
+  "tests/integration/travellers-api.msw.story.test.ts": {
+    "anti-slop/require-readable-spacing": {
+      "count": 3
+    },
+    "typescript/strict-boolean-expressions": {
+      "count": 1
+    },
+    "unicorn/consistent-function-scoping": {
+      "count": 1
+    }
+  },
+  "tests/integration/weather-tool.msw.story.test.ts": {
+    "anti-slop/require-readable-spacing": {
+      "count": 2
+    }
+  },
+  "tests/unit/bookings-list.story.test.ts": {
+    "anti-slop/require-readable-spacing": {
+      "count": 8
+    },
+    "import/consistent-type-specifier-style": {
+      "count": 2
+    },
+    "typescript/array-type": {
+      "count": 1
+    },
+    "unicorn/consistent-function-scoping": {
+      "count": 1
+    }
+  },
+  "tests/unit/chat-surface-state.story.test.ts": {
+    "anti-slop/require-readable-spacing": {
+      "count": 13
+    },
+    "import/consistent-type-specifier-style": {
+      "count": 2
+    },
+    "typescript/array-type": {
+      "count": 1
+    }
+  },
+  "tests/unit/list-index-state.story.test.ts": {
+    "anti-slop/require-readable-spacing": {
+      "count": 9
+    },
+    "import/consistent-type-specifier-style": {
+      "count": 2
+    },
+    "typescript/array-type": {
+      "count": 2
+    },
+    "unicorn/consistent-function-scoping": {
+      "count": 1
+    },
+    "unicorn/no-array-callback-reference": {
+      "count": 1
+    }
+  },
+  "tests/unit/messages.story.test.ts": {
+    "anti-slop/require-readable-spacing": {
+      "count": 2
+    }
+  },
+  "tests/unit/travellers-list.story.test.ts": {
+    "anti-slop/require-readable-spacing": {
+      "count": 5
+    },
+    "import/consistent-type-specifier-style": {
+      "count": 1
+    },
+    "typescript/array-type": {
+      "count": 1
+    }
+  },
+  "tests/unit/usage.story.test.ts": {
+    "anti-slop/require-readable-spacing": {
+      "count": 2
+    }
+  },
+  "vite.config.ts": {
+    "curly": {
+      "count": 1
+    },
+    "import/consistent-type-specifier-style": {
+      "count": 1
+    },
+    "typescript/no-floating-promises": {
+      "count": 1
+    },
+    "typescript/strict-boolean-expressions": {
+      "count": 1
+    }
+  }
+}

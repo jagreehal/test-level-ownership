@@ -1,0 +1,4 @@
+interface:
+  display_name: "Choose Test Level"
+  short_description: "Assign one owning test level per behavior"
+  default_prompt: "Use $choose-test-level to place each test claim at its shallowest owning level."
