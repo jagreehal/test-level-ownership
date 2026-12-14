@@ -20,7 +20,7 @@ The test shapes travel across frameworks; the file names do not.
 ## Split one capability into claims
 
 | Capability | Atomic claim | Owner |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | Sorting | Comparison function produces the expected order | Unit |
 | Sorting | Header interaction toggles order and accessibility state | Component |
 | Tenant scope | Visibility rule returns allowed records | Unit |
@@ -41,6 +41,14 @@ The test shapes travel across frameworks; the file names do not.
 | Fake cross-route navigation in a component harness | Own navigation at End-to-end |
 | Stabilize a selection race with browser waits | Extract and own the state transition at Unit |
 | Automate every validation in a manual script as one journey | Split the script into atomic claims, then classify each |
+| Extract a helper only so a test can run at a lower level | Keep the broader test if the helper would exist only for the test |
+
+## When the higher test earns its place
+
+A browser test for shared table controls duplicates the component test when the
+controls only change client state. Keep the browser test when a click reaches
+something the component harness replaces: a route loader, URL persistence, or a
+server-side query. Name that failure in the test.
 
 For a component versus end-to-end decision, ask whether the claim requires
 router, page-load, platform, or cross-surface wiring. Component owns the claim
