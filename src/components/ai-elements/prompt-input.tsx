@@ -1219,8 +1219,6 @@ export type PromptInputSubmitProps = Omit<
 > & {
   status?: ChatStatus;
   onStop?: () => void;
-  /** @deprecated Prefer isDisabled — kept for callers migrating from Base UI. */
-  disabled?: boolean;
 };
 
 export const PromptInputSubmit = ({
@@ -1229,8 +1227,6 @@ export const PromptInputSubmit = ({
   size = "icon-sm",
   status,
   onStop,
-  disabled,
-  isDisabled,
   onPress,
   children,
   ...props
@@ -1262,7 +1258,6 @@ export const PromptInputSubmit = ({
     <InputGroupButton
       aria-label={isGenerating ? "Stop" : "Submit"}
       className={cn(className)}
-      isDisabled={isDisabled ?? disabled}
       onPress={handlePress}
       size={size}
       type={isGenerating && onStop ? "button" : "submit"}

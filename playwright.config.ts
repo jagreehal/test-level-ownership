@@ -26,9 +26,9 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
-  // One vite process serves the SPA + /api. The mocked specs intercept
-  // /api/chat before it reaches the server, so Ollama is NOT required to run
-  // the committed suite. (Recording — RECORD=1 — does need a live model.)
+  // One vite process serves the SPA + /api. The mocked-model and record-replay
+  // specs intercept /api/chat before it reaches the server, so the committed
+  // suite runs without Ollama. Recording (RECORD=1) needs a live model.
   webServer: {
     command: 'pnpm dev --host 127.0.0.1',
     url: 'http://127.0.0.1:5173',

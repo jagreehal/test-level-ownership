@@ -102,9 +102,6 @@ function SelectTrigger({
 function SelectContent({
   className,
   children,
-  placement = "bottom",
-  offset = 4,
-  crossOffset = 0,
   ...props
 }: Omit<
   React.ComponentProps<typeof PopoverPrimitive>,
@@ -114,13 +111,7 @@ function SelectContent({
   children?: React.ReactNode
 }) {
   return (
-    <SelectPopover
-      className={className}
-      placement={placement}
-      offset={offset}
-      crossOffset={crossOffset}
-      {...props}
-    >
+    <SelectPopover className={className} {...props}>
       <SelectList>{children}</SelectList>
     </SelectPopover>
   )

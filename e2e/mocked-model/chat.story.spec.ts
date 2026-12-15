@@ -4,19 +4,16 @@ import { bookingReply, weatherReply } from '../../src/msw/ui-stream'
 import { expectNoSeriousA11yViolations } from '../a11y'
 import { ask, mockChat, mockChatError } from '../helpers'
 
-// EXECUTABLE STORY TIER — Capability 1: the model boundary replaced.
+// EXECUTABLE STORY TIER, capability 1: the model boundary replaced.
 //
-// Read the directory name as the honest label. Browser, router, app code and
-// the chat surface are real; /api/chat is not, so these tests are end to end
-// up to that seam and no further. The specs in e2e/full/ replace nothing and
-// carry the full-stack claim; these carry the UI-behaviour claim.
+// Browser, router, app code and the chat surface run for real. /api/chat
+// returns an authored stream, so these specs prove the journey up to that
+// seam. The specs in e2e/full/ replace nothing and carry the full-stack claim;
+// these carry the UI-behaviour claim.
 //
-// That is a deliberate trade rather than a shortcut. A live model cannot be
-// asserted word-for-word, so pinning "72°F and sunny" REQUIRES an authored
-// stream. What it costs: nothing here proves the real model returns a shape
-// this UI can render. tests/integration/chat-agent.mock-model.story.test.ts
-// owns orchestration; the live contract has no owner in this repo, which is a
-// gap named in the README rather than one covered by the directory name.
+// You cannot assert a live model word for word, so pinning "72°F and sunny"
+// needs an authored stream. tests/integration/chat-agent.mock-model.story.test.ts
+// owns orchestration.
 //
 // No model, no API key, no network. Each test maps to a Linear story.
 test.describe('Chat journeys — model boundary replaced', () => {
