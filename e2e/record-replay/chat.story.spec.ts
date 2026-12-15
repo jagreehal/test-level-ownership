@@ -8,11 +8,9 @@ import { ask } from '../helpers'
 // suite is fast and deterministic — and so a production bug can be reproduced
 // from the exact response that caused it.
 //
-// Also not end to end, and replaced one seam further out than the mocked-model
-// specs: the response is real but the server that produced it is gone. What
-// that buys over an authored mock is fidelity — the bytes actually came from
-// production. What it costs is freshness, since a recording is true as of the
-// day it was captured and nothing fails when the real endpoint moves on.
+// The response bytes came from a real server, which does not run during
+// replay. That gives more fidelity than an authored mock. Re-record when the
+// endpoint changes.
 //
 //   Replay (default):  pnpm test:e2e
 //   Record:            RECORD=1 pnpm test:e2e:record   (needs a live model)

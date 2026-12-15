@@ -546,12 +546,9 @@ export type CodeBlockLanguageSelectorContentProps = ComponentProps<
   typeof SelectContent
 >;
 
-export const CodeBlockLanguageSelectorContent = ({
-  align: _align,
-  ...props
-}: CodeBlockLanguageSelectorContentProps & { align?: string }) => (
-  <SelectContent {...props} />
-);
+export const CodeBlockLanguageSelectorContent = (
+  props: CodeBlockLanguageSelectorContentProps
+) => <SelectContent {...props} />;
 
 export type CodeBlockLanguageSelectorItemProps = ComponentProps<
   typeof SelectItem

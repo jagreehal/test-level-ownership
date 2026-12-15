@@ -594,13 +594,10 @@ Use this summary to review a proposed test's scope.
   before adding payloads.
 - Use Playwright route mocks for authored responses and HAR replay for captured regressions.
 
-Shared fixtures stop mocks drifting apart, but they also let every tier agree on the
-same mistake. Nothing here owns the live model contract: every chat spec asserts
-against an authored stream or a recording, so nothing fails when the real model's
-output drifts from what `src/msw/ui-stream.ts` claims it sends. That gap is accepted
-for a teaching repo, because determinism is worth more here. A product built from this
-template should not wait for an incident: add independent checks at each real
-boundary, model evaluations, and a loosely-asserting live smoke test, sized to the risk.
+Shared fixtures keep every tier on one stream format. Chat specs assert against an
+authored stream or a recording, which keeps this suite deterministic. A product built
+from this template adds independent checks at each real boundary, model evaluations,
+and a live smoke test with loose assertions, sized to the risk.
 
 ## File placement
 

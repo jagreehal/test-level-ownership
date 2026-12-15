@@ -1,4 +1,5 @@
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react'
+import { Label } from 'react-aria-components'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
@@ -208,29 +209,26 @@ export function BookingsTable({
           {totalMatching} {totalMatching === 1 ? 'booking' : 'bookings'}
         </span>
 
-        <div className="flex items-center gap-2">
-          <label htmlFor="bookings-page-size" className="text-muted-foreground">
-            Rows per page
-          </label>
-          <Select
-            selectedKey={String(state.pageSize)}
-            onSelectionChange={(key) => {
-              if (key == null) return
-              dispatch({ type: 'pageSizeChanged', pageSize: Number(key) })
-            }}
-          >
-            <SelectTrigger id="bookings-page-size" data-testid="bookings-page-size" className="h-8 w-20">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {PAGE_SIZE_OPTIONS.map((size) => (
-                <SelectItem key={size} id={String(size)}>
-                  {size}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
+        <Select
+          className="flex items-center gap-2"
+          selectedKey={String(state.pageSize)}
+          onSelectionChange={(key) => {
+            if (key == null) return
+            dispatch({ type: 'pageSizeChanged', pageSize: Number(key) })
+          }}
+        >
+          <Label className="text-muted-foreground">Rows per page</Label>
+          <SelectTrigger data-testid="bookings-page-size" className="h-8 w-20">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {PAGE_SIZE_OPTIONS.map((size) => (
+              <SelectItem key={size} id={String(size)} textValue={String(size)}>
+                {size}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
 
         <div className="flex items-center gap-2">
           <span data-testid="bookings-page-info">

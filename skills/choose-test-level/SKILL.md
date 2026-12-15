@@ -26,6 +26,9 @@ Assign one owner to each atomic claim.
 - Assertions establish ownership. A case without assertions documents behaviour.
 - Move deterministic rules and state transitions below UI and browser tests.
 - Separate a trust boundary into its rule, enforcement, and end-to-end wiring.
+- A browser test proves wiring up to the first seam it replaces. Place it where
+  the repository names that seam, and keep authorization claims in specs that
+  replace nothing.
 
 ## Workflow
 

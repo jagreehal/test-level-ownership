@@ -1,4 +1,5 @@
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react'
+import { Label } from 'react-aria-components'
 import { Button } from '@/components/ui/button'
 import {
   Select,
@@ -19,7 +20,8 @@ import type { Traveller, TravellerSortKey } from '@/lib/travellers'
 /**
  * Travellers index table.
  *
- * // ponytail: duplicate table chrome; extract IndexTable if a third index appears
+ * Table chrome mirrors BookingsTable on purpose. Extract a shared IndexTable
+ * when a third index appears.
  *
  * Sort / page / select transitions are owned by the list-index reducer's unit
  * tests. This markup is a copy, so TravellersTable.test.tsx checks only the
@@ -177,33 +179,26 @@ export function TravellersTable({
           {totalMatching} {totalMatching === 1 ? 'traveller' : 'travellers'}
         </span>
 
-        <div className="flex items-center gap-2">
-          <label htmlFor="travellers-page-size" className="text-muted-foreground">
-            Rows per page
-          </label>
-          <Select
-            selectedKey={String(state.pageSize)}
-            onSelectionChange={(key) => {
-              if (key == null) return
-              dispatch({ type: 'pageSizeChanged', pageSize: Number(key) })
-            }}
-          >
-            <SelectTrigger
-              id="travellers-page-size"
-              data-testid="travellers-page-size"
-              className="h-8 w-20"
-            >
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {PAGE_SIZE_OPTIONS.map((size) => (
-                <SelectItem key={size} id={String(size)}>
-                  {size}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
+        <Select
+          className="flex items-center gap-2"
+          selectedKey={String(state.pageSize)}
+          onSelectionChange={(key) => {
+            if (key == null) return
+            dispatch({ type: 'pageSizeChanged', pageSize: Number(key) })
+          }}
+        >
+          <Label className="text-muted-foreground">Rows per page</Label>
+          <SelectTrigger data-testid="travellers-page-size" className="h-8 w-20">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {PAGE_SIZE_OPTIONS.map((size) => (
+              <SelectItem key={size} id={String(size)} textValue={String(size)}>
+                {size}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
 
         <div className="flex items-center gap-2">
           <span data-testid="travellers-page-info">

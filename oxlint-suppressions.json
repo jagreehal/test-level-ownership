@@ -130,9 +130,6 @@
     "typescript/explicit-module-boundary-types": {
       "count": 1
     },
-    "typescript/no-deprecated": {
-      "count": 1
-    },
     "typescript/no-unnecessary-type-assertion": {
       "count": 1
     }
@@ -482,7 +479,7 @@
       "count": 39
     },
     "typescript/no-deprecated": {
-      "count": 3
+      "count": 2
     },
     "typescript/no-misused-promises": {
       "count": 1

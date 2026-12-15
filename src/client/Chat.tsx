@@ -196,7 +196,7 @@ export default function Chat() {
               </span>
             </div>
             <PromptInputSubmit
-              disabled={!canSubmit(surface)}
+              isDisabled={!canSubmit(surface)}
               status={submitButtonStatus(surface)}
             />
           </PromptInputFooter>

@@ -6,6 +6,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { Label } from 'react-aria-components'
 import type { Key } from 'react-aria-components'
 
 /**
@@ -35,39 +36,36 @@ export function ViewerSwitcher() {
   const navigate = useNavigate()
 
   return (
-    <div className="flex items-center gap-2 text-sm">
-      <label htmlFor="viewer" className="text-muted-foreground">
-        Viewing as
-      </label>
-      <Select
-        selectedKey={viewer}
-        onSelectionChange={(next: Key | null) =>
-          navigate({
-            // `to: '.'` — rendered on multiple routes, so search params are
-            // loosely typed against the current route rather than all routes.
-            to: '.',
-            // Changing viewer changes which rows exist, so the query is dropped
-            // with it — a filter over a different tenant's data is meaningless.
-            // A cleared selection falls back to the default viewer.
-            search: (prev) => ({
-              ...prev,
-              viewer: next == null ? DEFAULT_VIEWER_ID : String(next),
-              q: '',
-            }),
-          })
-        }
-      >
-        <SelectTrigger id="viewer" data-testid="viewer-switcher" className="h-8 w-64">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          {SELECTABLE_VIEWERS.map((option) => (
-            <SelectItem key={option.id} id={option.id}>
-              {option.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-    </div>
+    <Select
+      className="flex items-center gap-2 text-sm"
+      selectedKey={viewer}
+      onSelectionChange={(next: Key | null) =>
+        navigate({
+          // `to: '.'` — rendered on multiple routes, so search params are
+          // loosely typed against the current route rather than all routes.
+          to: '.',
+          // Changing viewer changes which rows exist, so the query is dropped
+          // with it — a filter over a different tenant's data is meaningless.
+          // A cleared selection falls back to the default viewer.
+          search: (prev) => ({
+            ...prev,
+            viewer: next == null ? DEFAULT_VIEWER_ID : String(next),
+            q: '',
+          }),
+        })
+      }
+    >
+      <Label className="text-muted-foreground">Viewing as</Label>
+      <SelectTrigger data-testid="viewer-switcher" className="h-8 w-64">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        {SELECTABLE_VIEWERS.map((option) => (
+          <SelectItem key={option.id} id={option.id}>
+            {option.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
   )
 }

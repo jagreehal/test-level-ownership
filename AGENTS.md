@@ -108,7 +108,7 @@ tests/
   unit/               level 1
   integration/        level 2
 e2e/
-  full/               level 4, NOTHING replaced — the only true end-to-end specs
+  full/               level 4, nothing replaced (end to end)
   mocked-model/       level 4, /api/chat authored via page.route
   record-replay/      level 4, HAR replay
   anti-patterns/      deliberately-wrong specs, skipped by default
@@ -205,9 +205,12 @@ nothing — the data is deterministic in-process seed data.
   functions query options with `within(document.body)`, not
   `within(canvasElement)`.
 - **Aria Select uses `selectedKey` / `onSelectionChange`, not `value` /
-  `onValueChange`.** Selection keys are `Key | null` — coalesce before writing
+  `onValueChange`.** Selection keys are `Key | null`, so coalesce before writing
   into search params (`next == null ? DEFAULT_VIEWER_ID : String(next)`). Give
   each `SelectItem` an `id` (and `textValue` when children are not plain text).
+- **Label an Aria `Select` with its own `<Label>` inside the `<Select>`.** The
+  trigger sets `aria-labelledby`, which overrides an outside `<label htmlFor>`.
+  React Aria logs a missing-label warning when you get this wrong.
 - **Aria `Button` uses `onPress` / `isDisabled`, not `onClick` / `disabled`.**
   DOM event names still appear on plain HTML elements; shadcn Button wrappers
   need the Aria API.
@@ -226,18 +229,18 @@ nothing — the data is deterministic in-process seed data.
   If you change the seed, those describe blocks tell you what you broke.
 - **`vitest.config.ts` only picks up `tests/**/*.story.test.ts`.** A file named
   `*.test.ts` is silently not run.
-- **`react-ui-library`-style stale config**: `.npmrc` pins exact versions
-  (`save-exact=true`), so `pnpm add` writes no `^`. Keep it that way.
+- **Exact version pins.** `.npmrc` sets `save-exact=true`, so `pnpm add` writes
+  no `^`. Keep it that way.
 
 ## Next steps
 
-- `e2e/record-replay/` covers one captured bug. A second fixture for a tool-call
-  failure would exercise the replay path more honestly.
+- `e2e/record-replay/` replays one captured 500 response. A second fixture for a
+  tool-call failure would widen the replay path.
 - No level currently owns keyboard navigation of the table (roving tabindex,
   shift-click range with the keyboard). Component tier is the right home.
 - A third index entity would be the moment to extract a shared `IndexTable` —
-  travellers still duplicates table chrome on purpose (`ponytail:` in
-  `TravellersTable.tsx`). Until then, do not "DRY" the pedagogy away.
+  travellers mirrors the table chrome on purpose (see the header comment in
+  `TravellersTable.tsx`). Until then, keep the two tables separate.
 
 ## Linting (auto-anti-slop)
 

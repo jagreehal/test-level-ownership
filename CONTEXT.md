@@ -192,10 +192,9 @@ what used to hide as ad-hoc `useState` in `Chat.tsx`.
 - Record and replay when a real conversation matters more than authored fixture data.
 - Link executable stories to tickets so product work, tests, and docs stay aligned.
 - Treat the router and model seams as product seams, not just technical dependencies.
-- If *business logic* is only reproducible at level 4, the logic is at the wrong level,
-  and that is not a reason for the test to live there. Behaviour that genuinely needs
-  browser machinery (focus, scroll, `ResizeObserver`, CSS, pointer capture, history,
-  native form behaviour, the a11y tree) is already at the right level.
+- If *business logic* only reproduces at level 4, move the logic down rather than the
+  test up. Behaviour that needs a browser (focus, scroll, `ResizeObserver`, CSS, pointer
+  capture, history, native form behaviour, the a11y tree) already sits at the right level.
 - Assert on identity, not on counts, when proving a filter or a scope. Evenly
   split fixtures make count assertions pass while the filter is broken.
 - A manual test case is acceptance criteria, not a test plan. Place each numbered

@@ -43,10 +43,9 @@ import { bookingsIndexPage } from '../pages/bookings-index.page'
  * added.
  *
  * The API is NOT mocked here: /api/bookings is served by the real Hono handler
- * with deterministic seed data, so the scope assertions are worth something. A
- * mocked scope assertion proves the mock, which is the failure mode this whole
- * file exists to avoid. Only the model boundary (/api/chat) needs replacing in
- * this repo, and this surface never touches it.
+ * with deterministic seed data, so the scope assertions carry weight. A scope
+ * assertion against a mock would prove only the mock. Only the model boundary
+ * (/api/chat) needs replacing in this repo, and this surface never touches it.
  */
 test.describe('Bookings journeys', () => {
   test('an admin sees every agency, and the scope label says so', async ({ page }, testInfo) => {
