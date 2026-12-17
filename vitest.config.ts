@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitest/config'
 
-// Unit + integration tiers run in Node (no DOM). The component tier lives in
-// Storybook, and the journey tier in Playwright — see README "The four levels".
+// Unit + integration tiers run in Node (no DOM). The component tier runs in
+// Vitest browser mode, and the journey tier in Playwright — see README "The four levels".
 export default defineConfig({
   test: {
     environment: 'node',

@@ -5,10 +5,9 @@ import { TooltipProvider } from '../src/components/ui/tooltip'
 import '../src/style.css'
 
 /**
- * These annotations serve two runners. Storybook applies them in the browser at
- * localhost:6006 and through addon-vitest, and vitest.component.setup.ts feeds
- * the same module to setProjectAnnotations so composed stories in .test.tsx get
- * the identical decorators, loader and stylesheet. See README → Where the claim lives.
+ * Storybook applies these in the browser at localhost:6006 and through
+ * addon-vitest. Component tests (.test.tsx) render components themselves and
+ * never import stories, so they do not use these. See README → Where the claim lives.
  *
  * msw-storybook-addon v3 takes a worker factory rather than a module-scope
  * initialize() call. Stories still declare handlers via

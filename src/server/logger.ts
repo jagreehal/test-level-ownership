@@ -1,9 +1,8 @@
 /**
  * Tiny structured logger — no observability stack, just JSON lines.
  *
- * The upstream app wired autotel/OpenTelemetry here; this template strips that
- * out to keep the focus on the testing layers. Swap this for pino / autotel in
- * a real app — nothing in the tests depends on the logging implementation.
+ * Swap this for pino or OpenTelemetry in a real app. No test depends on the
+ * logging implementation.
  */
 type Fields = Record<string, unknown>
 

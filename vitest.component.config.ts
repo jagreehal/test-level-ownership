@@ -7,8 +7,7 @@ import { defineConfig } from 'vitest/config'
 // COMPONENT TIER — the claims that live in .test.tsx files.
 //
 // Same Chromium and the same Playwright provider as vitest.storybook.config.ts.
-// The difference is ownership, not fidelity: this project runs claims that own
-// themselves, and the storybook project runs the ones a `play` function owns.
+// This project runs every claim; the storybook project only renders each story.
 // README → Where the claim lives explains which claim goes where.
 //   pnpm test:component
 export default defineConfig({
@@ -16,6 +15,8 @@ export default defineConfig({
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
+  // Pre-bundle fast-check, or Vite discovers it mid-run and reloads the browser.
+  optimizeDeps: { include: ['fast-check'] },
   test: {
     // Its own file and its own name. Nesting browser mode inside an inline
     // `projects: [...]` array leaves the tests in the forks pool, which fails

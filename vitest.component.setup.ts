@@ -1,10 +1,16 @@
-import { setProjectAnnotations } from '@storybook/react-vite'
-import { beforeAll } from 'vitest'
-import * as preview from './.storybook/preview'
+import { afterAll, afterEach, beforeAll } from 'vitest'
+// Renders each test's component and removes it before the next.
+import 'vitest-browser-react'
+// The production stylesheet, so visibility and layout match the app.
+import './src/style.css'
+import { worker } from './src/msw/browser'
 
-// Gives composeStories() the same decorators, MSW loader and stylesheet the
-// Storybook runner applies. Skip this and composed stories render bare, without
-// the providers or the mocked API. See README → Where the claim lives.
-const annotations = setProjectAnnotations([preview])
+// One MSW worker for the component tests. A test that needs an API answer adds
+// its handler with `worker.use(...)`; it is removed after the test. Tests render
+// components themselves and never import stories. See README → Where the claim lives.
 
-beforeAll(annotations.beforeAll)
+beforeAll(() => worker.start({ onUnhandledRequest: 'bypass', quiet: true }))
+
+afterEach(() => worker.resetHandlers())
+
+afterAll(() => worker.stop())

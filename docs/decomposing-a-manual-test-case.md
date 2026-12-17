@@ -131,19 +131,21 @@ notification bell.
 **1 and 2a, the pixels.** The toast is a state of the export button
 (`idle → requested → toast`). The notification item is a prop-driven leaf with
 title, body, and a Download button, plus its unread and read variants and its
-"export failed" variant. Both are states a person would open, so the story owns the
-fixture and a `.test.tsx` owns the claim, in the pattern `BookingsTable.stories.tsx`
-and `BookingsTable.test.tsx` use together ([Where the claim lives](../README.md#where-the-claim-lives)):
+"export failed" variant. Both are states a person would open, so the story shows the
+test data and a `.test.tsx` renders the same test data to own the claim, in the pattern
+`WeatherToolPart.stories.tsx` and `WeatherToolPart.test.tsx` use together
+([Where the claim lives](../README.md#where-the-claim-lives)):
 
 ```tsx
+// NotificationItem.test-data.ts — the data, shared
+export const exportReady = { kind: 'export-ready', clientName: 'Aurora Travel', href: '/d/abc' } as const
+
 // NotificationItem.stories.tsx — the state, browsable at localhost:6006
-export const ExportReady: Story = {
-  args: { kind: 'export-ready', clientName: 'Aurora Travel', href: '/d/abc' },
-}
+export const ExportReady: Story = { args: exportReady }
 
 // NotificationItem.test.tsx — the claim, in the project the rest of the suite watches
 test('a ready export offers a download', async () => {
-  await stories.ExportReady.run()
+  await render(<NotificationItem {...exportReady} />)
 
   await expect.element(page.getByText('Bookings Export Ready')).toBeInTheDocument()
   await expect.element(page.getByRole('link', { name: /download/i })).toBeVisible()
@@ -252,8 +254,8 @@ For every numbered validation in a manual test case, in order:
    ambient (clock, ids, locale) rather than reading it back.
 2. **Is it "system A caused effect B"?** → integration, with the far side mocked
    at the seam you do not own.
-3. **Is it a state of one surface?** → component, with a `play` function. No
-   `play`, no ownership.
+3. **Is it a state of one surface?** → component: a story shows it, and a
+   `.test.tsx` owns the claim. A story without a test owns nothing.
 4. **Does it need a real browser to be true at all?** → one executable story,
    and only for the part that is genuinely browser-shaped.
 

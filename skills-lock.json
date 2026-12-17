@@ -1,8 +1,8 @@
 {
   "skills": {
     "build-tested-components": {
-      "commit": "d1bbd0f3ecc88a82bc9726b8a6bd3b2844872919",
-      "computedHash": "3d4a8b3b010a7deefeffea03a392a86d5b54c6cad1a62ee6aa8450b4cf9ffe24",
+      "commit": "1f23a80cd7441d0bba1d262839a1e89c97abe116",
+      "computedHash": "0a200dc7f221ffec5f2f7d41f800d84f87c986df49d5c6bceb8e3a3f8a595723",
       "skillPath": "skills/build-tested-components/SKILL.md",
       "source": "jagreehal/playwright-cookbook",
       "sourceType": "github"

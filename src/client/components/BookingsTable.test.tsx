@@ -1,6 +1,5 @@
-import { composeStories } from '@storybook/react-vite'
 import { BOOKINGS } from '@/server/bookings-store'
-import { beforeAll, describe, expect, test } from 'vitest'
+import { describe, expect, test } from 'vitest'
 import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { SORTED_BY_REFERENCE, TableHarness } from './BookingsTable.harness'
@@ -8,55 +7,40 @@ import { SORTED_BY_REFERENCE, TableHarness } from './BookingsTable.harness'
 /**
  * COMPONENT TIER — every claim about the bookings table.
  *
- * Two ownership models sit in this file on purpose, per README → Where the claim lives.
+ * Both blocks render the harness directly, per README → Where the claim lives.
  *
- * The first describe block uses MODEL 3: the state lives in
- * BookingsTable.stories.tsx where a person can open it, and only the claim
- * lives here. Change the fixture once, in the story, and both audiences move.
+ * The first block covers the states BookingsTable.stories.tsx shows: loading,
+ * empty, and a caller's own empty message. The stories and these tests render
+ * the same props, so a person can open what this file proves.
  *
- * The second uses MODEL 4: no story at all. Sort, paginate, page size and
- * selection each render the same sixty-four rows and differ only in what gets
- * clicked. They prove technical claims, and a catalogue full of identical
- * tables helps nobody.
- *
- * Both blocks run in the same real Chromium, with the same production
- * stylesheet, in the same Vitest project. The models differ in who owns the
- * fixture, not in fidelity.
+ * The second covers mechanics with no story at all. Sort, paginate, page size
+ * and selection each render the same sixty-four rows and differ only in what
+ * gets clicked. A catalogue full of identical tables helps nobody.
  */
 
-// Deferred: `meta.args` calls fn() at module scope, and a top-level import
-// makes that spy look for a Vitest suite that has not started yet. See the
-// README → Component-tier sharp edges.
-const load = async () => composeStories(await import('./BookingsTable.stories'))
-let stories: Awaited<ReturnType<typeof load>>
-
-beforeAll(async () => {
-  stories = await load()
-})
-
-describe('states worth browsing (model 3: story owns the fixture)', () => {
+describe('states the catalogue shows', () => {
   test('a loading table hides its rows', async () => {
-    await stories.Loading.run()
+    await render(<TableHarness data={BOOKINGS} isLoading />)
 
     await expect.element(page.getByTestId('bookings-table-loading')).toBeInTheDocument()
     await expect.element(page.getByText('TM-1000')).not.toBeInTheDocument()
   })
 
   test('an empty result set says so', async () => {
-    await stories.Empty.run()
+    await render(<TableHarness data={[]} />)
 
     await expect.element(page.getByText('No bookings match.')).toBeInTheDocument()
   })
 
   test('a caller can replace the empty message', async () => {
-    await stories.CustomEmptyState.run()
+    await render(<TableHarness data={[]} emptyState={<p>This agency has no bookings yet.</p>} />)
 
     await expect.element(page.getByText('This agency has no bookings yet.')).toBeInTheDocument()
     await expect.element(page.getByText('No bookings match.')).not.toBeInTheDocument()
   })
 })
 
-describe('mechanics nobody browses (model 4: no story)', () => {
+describe('mechanics nobody browses (no story)', () => {
   const renderTable = (initial = SORTED_BY_REFERENCE) =>
     render(<TableHarness data={BOOKINGS} initial={initial} />)
 

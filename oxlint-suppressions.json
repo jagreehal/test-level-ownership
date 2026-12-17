@@ -112,9 +112,6 @@
   "src/client/Chat.stories.tsx": {
     "anti-slop/require-readable-spacing": {
       "count": 1
-    },
-    "typescript/no-non-null-assertion": {
-      "count": 1
     }
   },
   "src/client/Chat.tsx": {
@@ -153,9 +150,6 @@
   "src/client/components/BookingToolPart.stories.tsx": {
     "anti-slop/require-readable-spacing": {
       "count": 1
-    },
-    "anti-slop/require-safety-comment-for-type-assertion": {
-      "count": 3
     }
   },
   "src/client/components/BookingsTable.harness.tsx": {
@@ -263,9 +257,6 @@
   "src/client/components/WeatherToolPart.stories.tsx": {
     "anti-slop/require-readable-spacing": {
       "count": 1
-    },
-    "anti-slop/require-safety-comment-for-type-assertion": {
-      "count": 3
     }
   },
   "src/client/components/chat-tool-parts.tsx": {

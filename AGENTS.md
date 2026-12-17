@@ -28,7 +28,7 @@ decision record.
 | AI | Vercel AI SDK, Ollama (`llama3.2`) locally |
 | Validation | Zod 4 |
 | Unit / integration | Vitest (node) |
-| Component | Vitest 5 browser mode (Chromium via Playwright) for claims; Storybook 11 for states. `composeStories` joins them. See README → Where the claim lives |
+| Component | Vitest 5 browser mode (Chromium via Playwright) for claims; Storybook 11 for states. Both import a shared `*.test-data.ts`; a test never imports its stories. See README → Where the claim lives |
 | Browser | Playwright. `e2e/full/` replaces nothing; `e2e/mocked-model/` and `e2e/record-replay/` replace the chat seam. Put a new spec in the directory naming what it swaps out, and never add a route mock to `e2e/full/` |
 | Living docs | `executable-stories` |
 
@@ -124,7 +124,7 @@ pnpm typecheck                # regenerates the route tree, then tsc
 pnpm lint                     # oxlint with the auto-anti-slop preset (oxlint.config.ts)
 pnpm test                     # unit + integration, node, offline, no model
 pnpm test:component           # component claims (src/**/*.test.tsx), headless Chromium
-pnpm test:storybook           # every story renders, plus surviving play functions
+pnpm test:storybook           # every story renders (smoke check)
 pnpm test:e2e                 # browser journeys
 pnpm test:e2e:antipattern     # the over-testing demo, opt-in
 pnpm explore                  # Bombadil exploration; needs `pnpm build && PORT=5197 pnpm start`
@@ -218,9 +218,15 @@ nothing — the data is deterministic in-process seed data.
   `storyId` so switching stories (or Reload) drops local React state. Without
   it, Chat messages and table selection leak between catalogue entries. Use
   Storybook's Reload toolbar button to reset after interacting within one story.
-- **Presentation `play` vs assertion `play`.** A `play` that only drives the UI
-  into the named state belongs in the catalogue; claims with `expect` belong in
-  Model 1 stories (`Chat`) or in `.test.tsx` (Models 3–4). See README → Where the claim lives.
+- **`play` reaches a state; it never asserts.** A `play` drives the UI into the
+  named state for the catalogue. Every `expect` lives in a `.test.tsx`, which
+  renders the component from the shared test data and takes its own steps; it
+  never imports the stories. See README → Where the claim lives.
+- **Test data never reaches the app.** `*.test-data.ts` holds what stories and
+  tests share; `no-restricted-imports` in `oxlint.config.ts` fails any other
+  `src/` file that imports it.
+- **No `vi.mock` on components.** Render the real children; a surface that
+  needs isolating takes its data and handlers as props. One claim per test.
 - **The seed data splits agencies unevenly on purpose (39/25 bookings, 3/2
   travellers), and that is load-bearing.** An even split makes "the count changed
   after switching agency" pass even with scope filtering disabled. Do not "tidy"
