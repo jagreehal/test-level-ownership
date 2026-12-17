@@ -48,7 +48,7 @@ Assign one owner to each atomic claim.
 | --- | --- |
 | Unit | Deterministic logic or a state transition, with no rendering or I/O |
 | Integration | Collaboration across modules, a handler boundary, or an upstream contract |
-| Component | Rendering or interaction within one UI surface, with no route journey |
+| Component | Rendering or interaction within one UI surface, with no route journey. The claim goes in a test file, never in a story |
 | End-to-end | Real application wiring, navigation, browser/platform behaviour, or a journey across surfaces |
 
 Use the repository's own label, runner, and path for the chosen shape. If two
@@ -56,6 +56,12 @@ shapes fit the same claim, choose the shallower one unless the deeper test
 catches a failure the shallower one misses. If none fits, split the claim or
 name the missing harness. Move an assertion up only when you can name the
 failure the lower level cannot catch.
+
+For a Component claim, place the assertion in the test file beside the surface
+(here `src/**/*.test.tsx`). A story only shows a state, and its `play` only
+reaches one. Shared data goes in a test-data module (`*.test-data.ts`) that the
+story and the test both import; a test never imports its stories. When a claim
+holds for any input, state it as a property (fast-check) rather than one example.
 
 Before classifying an index-page, trust-boundary, or browser-timing case, read
 [`references/decision-examples.md`](references/decision-examples.md).

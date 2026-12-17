@@ -13,6 +13,7 @@ The test shapes travel across frameworks; the file names do not.
 | A client maps provider JSON into a domain object | Integration | Real parse path against a controlled boundary |
 | An HTTP handler excludes another tenant's records | Integration | Server-side authorization enforcement |
 | A tool card renders running, result, and error variants | Component | One surface's variation matrix |
+| Any failed tool call keeps its error text hidden until opened | Component, as a property | A rule over every error text, not one named case |
 | A search query survives route navigation and reload | End-to-end | Router and application wiring |
 | Switching viewer changes server-scoped rows on screen | End-to-end | Identity, handler, transport, and rendering chain |
 | A deep link outside the viewer's scope fails closed | End-to-end | Routed application enforcement |
@@ -39,6 +40,9 @@ The test shapes travel across frameworks; the file names do not.
 | Assert each spinner, empty state, and error variant in a journey | Own the matrix at Component |
 | Repeat shared table sorting and pagination for each entity in a browser | Own the shared interaction once at Component |
 | Fake cross-route navigation in a component harness | Own navigation at End-to-end |
+| Assert inside a story's `play` function | Reach the state in the story; own the claim in the component test file |
+| Add a story for each behaviour ("search ignores whitespace") | Keep stories for states a person opens; own behaviours in tests |
+| `vi.mock` a child component to isolate its parent | Render the real children; pass data and handlers as props |
 | Stabilize a selection race with browser waits | Extract and own the state transition at Unit |
 | Automate every validation in a manual script as one journey | Split the script into atomic claims, then classify each |
 | Extract a helper only so a test can run at a lower level | Keep the broader test if the helper would exist only for the test |

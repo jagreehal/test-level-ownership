@@ -7,11 +7,13 @@ import { SORTED_BY_REFERENCE, TableHarness } from './BookingsTable.harness'
  *
  * ## Why there are four stories here and eleven claims next door
  *
- * Per README → Where the claim lives, a story owns a state and a test owns a claim. These four are
- * states somebody browses: a populated table, a loading table, an empty one, and
- * an empty one carrying a caller's own message.
+ * Per README → Where the claim lives, a story shows a state and a test owns the
+ * claim about it. These four are states somebody browses: a populated table, a
+ * loading table, an empty one, and an empty one carrying a caller's own message.
+ * BookingsTable.test.tsx renders the same props to assert on them.
  *
- * The mechanics live in BookingsTable.test.tsx: sort toggling in both
+ * The number of stories does not grow with the number of tests. The mechanics
+ * live in BookingsTable.test.tsx: sort toggling in both
  * directions, all four pagination controls, page-size changes, page-level
  * selection, the select-all banner. Each of those renders the same table with
  * the same sixty-four rows, so putting them here would add eight

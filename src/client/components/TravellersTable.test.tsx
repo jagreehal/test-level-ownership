@@ -9,7 +9,7 @@ import { filterTravellers, sortTravellers, type TravellerSortKey } from '@/lib/t
 import { TravellersTable } from './TravellersTable'
 
 /**
- * COMPONENT TIER — wiring checks for the travellers table (model 4, no story).
+ * COMPONENT TIER — wiring checks for the travellers table (no story).
  *
  * The transitions are shared and owned by the list-index reducer's unit tests,
  * and BookingsTable.test.tsx owns the mechanics in full. But this markup is a
@@ -38,7 +38,7 @@ function Harness({ initial }: { initial: Partial<ListIndexState> }) {
 // Five seeded travellers at two a page gives three pages, so every control has somewhere to go.
 const BY_NAME = { sortKey: 'name', sortDirection: 'asc', pageSize: 2 } as const
 
-describe('travellers table wiring (model 4: no story)', () => {
+describe('travellers table wiring (no story)', () => {
   test('a column header dispatches a sort', async () => {
     const screen = await render(<Harness initial={BY_NAME} />)
 

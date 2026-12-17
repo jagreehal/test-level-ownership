@@ -20,10 +20,10 @@ Ask the questions in order:
    Put it in `tests/integration`.
 3. Are you proving states of one surface without navigation?
    Put the claim in `src/**/*.test.tsx`, next to the surface. If the state is one a
-   designer or product owner would open, put the fixture in `src/**/*.stories.tsx`
-   and compose it, so it exists once. See
-   [Where the claim lives](README.md#where-the-claim-lives) for when a `play`
-   function is still the right answer.
+   designer or product owner would open, put its data in a `*.test-data.ts` that the
+   story and the test both import, so it exists once. A `play` function only reaches
+   a state; it never asserts, and a test never imports its stories. See
+   [Where the claim lives](README.md#where-the-claim-lives).
 4. Are you proving one user journey in a real browser?
    Put it in `e2e`.
 

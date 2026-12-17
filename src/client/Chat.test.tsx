@@ -1,27 +1,37 @@
-import { composeStories } from '@storybook/react-vite'
-import { beforeAll, expect, test } from 'vitest'
-import { page } from 'vitest/browser'
+import { expect, test } from 'vitest'
+import { page, userEvent } from 'vitest/browser'
+import { render } from 'vitest-browser-react'
+import { TooltipProvider } from '@/components/ui/tooltip'
+import type { ChatScenario } from '@/msw/handlers'
+import { chatHandler } from '@/msw/handlers'
+import { worker } from '@/msw/browser'
+import Chat from './Chat'
+import { placeholder, questions } from './Chat.test-data'
 
 /**
- * COMPONENT TIER — the one Chat claim that does not need an interaction.
- *
- * The other five states of this surface keep their `play` functions in
- * Chat.stories.tsx, because a streamed reply arriving is worth replaying by
- * eye. This one is static copy, so README → Where the claim lives puts it here.
- *
- * Run the conversations with `pnpm test:storybook`.
+ * COMPONENT TIER — claims about the chat surface. Chat.stories.tsx shows the
+ * same states; this file reaches each one itself and asserts on it. MSW answers
+ * /api/chat, so there is no real network and no Ollama.
  */
 
-// Deferred import: see README → Component-tier sharp edges.
-const load = async () => composeStories(await import('./Chat.stories'))
-let stories: Awaited<ReturnType<typeof load>>
+// A reply streams in, so give it longer than the default poll.
+const STREAM = { timeout: 6000 }
 
-beforeAll(async () => {
-  stories = await load()
-})
+const renderChat = async (scenario?: ChatScenario) => {
+  if (scenario) {
+    worker.use(chatHandler(scenario))
+  }
+
+  await render(<Chat />, { wrapper: TooltipProvider })
+}
+
+const ask = async (text: string) => {
+  await userEvent.fill(page.getByPlaceholder(placeholder), text)
+  await userEvent.keyboard('{Enter}')
+}
 
 test('an empty conversation invites the first question', async () => {
-  await stories.Empty.run()
+  await renderChat()
 
   await expect.element(page.getByText('Plan a trip conversation')).toBeInTheDocument()
   await expect
@@ -31,4 +41,52 @@ test('an empty conversation invites the first question', async () => {
       ),
     )
     .toBeInTheDocument()
+})
+
+test('a general question gets a text reply', async () => {
+  await renderChat('general')
+
+  await ask(questions.food)
+
+  await expect.element(page.getByText(/Alfama|sardines|nata/i).first(), STREAM).toBeInTheDocument()
+})
+
+test('a suggestion starts the conversation', async () => {
+  await renderChat('weather')
+
+  await userEvent.click(page.getByText(questions.weather))
+
+  await expect.element(page.getByText(/72°F and sunny/i).first(), STREAM).toBeInTheDocument()
+})
+
+test('a weather question answers and shows a completed weather tool', async () => {
+  await renderChat('weather')
+
+  await ask(questions.weather)
+
+  await expect.element(page.getByText(/72°F and sunny/i).first(), STREAM).toBeInTheDocument()
+  await expect
+    .element(page.getByRole('button', { name: /weather.*completed/i }), STREAM)
+    .toBeInTheDocument()
+})
+
+test('a budget question answers and shows a completed booking tool', async () => {
+  await renderChat('booking')
+
+  await ask(questions.budget)
+
+  await expect
+    .element(page.getByText(/fits inside a £500 weekend budget/i).first(), STREAM)
+    .toBeInTheDocument()
+  await expect
+    .element(page.getByRole('button', { name: /booking.*completed/i }), STREAM)
+    .toBeInTheDocument()
+})
+
+test('a provider failure shows the chat error', async () => {
+  await renderChat('error')
+
+  await ask(questions.hello)
+
+  await expect.element(page.getByTestId('chat-error'), STREAM).toBeInTheDocument()
 })

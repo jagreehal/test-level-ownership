@@ -81,9 +81,8 @@ Use these rules when adding coverage:
    may assert the same text to check that the response reached the page. Name that
    wiring claim in the test.
 2. Check cross-route navigation through the app in a browser journey.
-3. Count a state as covered when you have an executable assertion for it. Keep the
-   state in a story and its claim in the matching `.test.tsx`, or keep both in `play`
-   where the interaction belongs in the catalogue.
+3. Count a state as covered when you have an executable assertion for it. The story
+   shows the state; the matching `.test.tsx` owns the claim. A story is never the claim.
 4. Extract business rules that you can reproduce through a browser into functions or
    reducers. Keep browser-dependent checks, including focus, scroll, CSS interaction,
    pointer capture, history, native forms, and the accessibility tree, in a browser.
@@ -237,87 +236,137 @@ This level does not own visual states, navigation, or pixels.
 ### Level 3: Component owns the variation matrix of one surface
 
 Use stories to catalogue states that someone would inspect. `WeatherToolPart` has
-running, result, and error fixtures, supplied through props.
+running, result, and error states, supplied through props.
 
-Choose where to keep the assertions with [Where the claim lives](#where-the-claim-lives).
-For this component, keep the fixture in the story and the claim in a composed-story test:
+Keep each state's data in a test-data module. The story shows it, and a Vitest
+browser-mode test renders the component with the same data and asserts on it. Neither
+file imports the other:
 
-```tsx
-// src/client/components/WeatherToolPart.stories.tsx
-export const Result: Story = {
-  args: invocation({
-    type: 'tool-weather',
-    state: 'output-available',
-    input: { location: 'San Francisco' },
-    output: { location: 'San Francisco', temperature: 72, condition: 'Sunny' },
-  }),
+```ts
+// src/client/components/WeatherToolPart.test-data.ts
+export const result: WeatherToolInvocation = {
+  toolCallId: 'c1',
+  state: 'output-available',
+  input: { location: 'San Francisco' },
+  output: { location: 'San Francisco', temperature: 72, condition: 'Sunny' },
 }
 ```
 
-Mount the fixture through `composeStories` to reuse the 72°F data from the catalogue.
-A designer can open the same state at `localhost:6006`:
-
 ```tsx
+// src/client/components/WeatherToolPart.stories.tsx
+export const Result: Story = { args: { invocation: result } }
+
 // src/client/components/WeatherToolPart.test.tsx
 test('a completed call shows the temperature and the condition', async () => {
-  await stories.Result.run()
+  await render(<WeatherToolPart invocation={result} />)
 
   await expect.element(page.getByText(/72°F/)).toBeInTheDocument()
   await expect.element(page.getByText(/Sunny/)).toBeInTheDocument()
 })
 ```
 
-Both runners use Chromium through Playwright and load the production stylesheet.
-Choose the format according to who needs to inspect the state and maintain its claims.
+A designer opens the same state at `localhost:6006` that the test proves. Both runners
+use Chromium through Playwright and load the production stylesheet.
 
-Keep `play` assertions for the five `Chat.stories.tsx` interactions so you can replay
-streams in the catalogue. Use standalone tests for the eight `BookingsTable`
-mechanics checks: they use the same rows and differ in the controls you click.
+`Chat` takes no props: it owns its data wiring, so its stories and tests each install
+an MSW handler for `/api/chat` and ask a question from `Chat.test-data.ts`, the same
+way: fill the input, press Enter. The stories' `play` asks and stops, for a person to
+watch the reply stream in. `Chat.test.tsx` renders `Chat`, adds the same handler with
+`worker.use(chatHandler(...))`, asks, and asserts. Clicking a suggestion looks the same
+as asking, so that behaviour has a test and no story. The eight
+`BookingsTable` mechanics checks have no story: they use the same rows and differ only
+in the controls you click.
 
 This level stays on one surface. It does not route between surfaces, prove end-to-end
 contracts, or replay a whole journey.
 
+Render the real children. A `vi.mock` on a child component tests a tree that never runs
+in production, and ties the test to which file imports which. The tool parts take their
+data as props, so their tests need no mocks and no MSW; only `Chat`, which owns its data
+wiring, uses MSW. Write one claim per test, so a red test names what broke.
+
+Vitest's component-testing guide calls rendering several components together an
+"integration strategy". Here that is still Level 3, because it stays on one surface.
+Level 2 integration means server orchestration and upstream contracts, in Node.
+
 #### Where the claim lives
 
-A `play` function answers two questions at once: who owns the state, and who owns
-the claim about it. Split them and pick per story, not per repository:
+A story shows a state. A test makes a claim about it. Each file's name says which
+it is, and holds only that:
 
-| Model | State | Claim | Pick it when | Cost |
-| --- | --- | --- | --- | --- |
-| 1. Story with `play` | story | story | the interaction is the artefact: a stream arriving, a form being filled | test concerns move into the catalogue |
-| 2. Story plus separate test | two copies | test | the story and the test describe different concepts | the fixture exists twice and drifts |
-| 3. Composed-story test | story | test | the state deserves the catalogue, the claim wants `test.each` and hooks | the Storybook pipeline becomes test harness |
-| 4. Standalone test, no story | test | test | the fixture only proves a technical claim nobody browses | nobody outside the team can open the state |
+| File | Holds | Never holds |
+| --- | --- | --- |
+| `Thing.tsx` | the component | |
+| `Thing.stories.tsx` | states: args, and a `play` only to click through to a state | `expect` |
+| `Thing.test.tsx` | the claims, and every step a test takes to reach its state | an import of the stories |
+| `Thing.test-data.ts` | the data the stories and the tests both use (`test-data.ts` when the folder is the component's own) | assertions, test helpers |
 
-Model 2 is what a team gets by accident; choose it on purpose or not at all. When the
-difficulty is an input/output matrix rather than rendering or browser events, go a
-tier lower: twenty permutations belong in node at millisecond cost, with one or two
-browser examples proving the result reaches the screen.
+Test data is not a test, but only stories and tests use it, and the name says so. A
+lint rule (`no-restricted-imports` on `**/*.test-data`, in `oxlint.config.ts`) stops app
+code importing it, and Vitest's `*.test.tsx` glob does not match it, so it never runs as a
+test. A fixture that proves a mechanic nobody browses stays in its test file.
 
-Here: `Chat` conversations are model 1, the `Chat` empty state and the tool parts
-are model 3, `BookingsTable` states are model 3 and its mechanics model 4, and
+Three rules keep the split honest:
+
+- **`play` reaches a state; it never asserts.** Opening a dialog so a designer can
+  review it is a story. Checking that cancelling keeps the record and returns focus is
+  a test. No `expect` in a stories file.
+- **A test never imports its stories.** It renders the component and takes every step
+  itself, so it reads top to bottom in one file and does not depend on Storybook's
+  setup. When a story and a test need the same setup, share it as a module both
+  import, as `chatHandler` is shared, not through the story.
+- **The number of stories does not grow with the number of tests.** If the sidebar
+  starts listing behaviours ("Search ignores whitespace", "Delete prevents duplicate
+  submissions"), those are tests posing as stories.
+
+Stories still earn their keep without assertions: `pnpm test:storybook` renders every
+one and fails on a thrown error. When the difficulty is an input/output matrix rather
+than rendering or browser events, go a tier lower: twenty permutations belong in node at
+millisecond cost, with one or two browser examples proving the result reaches the screen.
+
+Here: the tool parts share test data, `Chat` shares its MSW handlers and questions, the
+`BookingsTable` states render the harness directly and its mechanics have no story, and
 `listIndexReducer` stays in the node tier.
 
-A `play` that only drives the UI into the named state, with no `expect`, is
-catalogue presentation, not a test. Check whether it asserts.
+Tests can say what a story cannot: *for any input*. `WeatherToolPart.test.tsx` adds two
+fast-check properties over generated calls: any completed call shows its location,
+temperature and condition, and any failed call keeps its error text hidden until you
+open it. With the error details open by default, the second property fails and the named
+error test still passes, because the named test never checks the text is hidden before
+the click. Twenty-five runs in Chromium take about a second.
 
 #### Component-tier sharp edges
 
 Version-sensitive, each one cost an afternoon:
 
-- **Defer the stories import.** `meta.args` calls `fn()` at module scope, and outside
-  the Storybook runner that spy looks for a Vitest suite that has not started.
-  Importing a stories file at the top of a test fails collection with
-  `Vitest failed to find the current suite`. Import it in `beforeAll`.
+- **A test never imports a stories file.** Besides keeping each test in one file,
+  `meta.args` calling `fn()` at module scope looks for a Vitest suite that has not
+  started, and a top-level stories import fails collection with `Vitest failed to find
+  the current suite`.
 - **Give the browser project its own config file with a `name`.** Nesting
   `browser: { enabled: true }` inside an inline `projects` array leaves the tests in
   the forks pool: `vitest/browser can be imported only inside the Browser Mode`.
-- **`.run()` executes `play` before your test body.** A story that still asserts
-  fails your test with its own message, from a file you were not reading.
+- **Keep the MSW worker in its own module.** The setup file and a test import the
+  worker from `src/msw/browser.ts`. A test that imports the setup file instead runs it
+  a second time, and the second worker fails with `Failed to replace a global value at
+  "WebSocket": already replaced`.
+- **`toHaveTextContent` matches the whole text.** In Vitest 5 a string must equal the
+  element's text, and a regular expression is not a partial match either. Use
+  `toMatchTextContent` for part of it, or find the text inside the element.
+- **Roles follow Playwright's engine, not Testing Library's.** A `<th>` without
+  `scope="col"` is not a `columnheader` to `page.getByRole`, though Testing Library
+  finds it. Fix the markup: screen readers read it the same way.
+- **Paste large input; don't type it.** `userEvent.fill` with thousands of lines runs
+  for over fifteen seconds. Put the text on the clipboard (grant `clipboard-read` and
+  `clipboard-write` in the provider's `contextOptions`) and paste it, as a person would.
+- **Pre-bundle what tests import late.** The first run after adding `fast-check` to a
+  browser test reloaded the page mid-run (`Vite unexpectedly reloaded a test`).
+  `optimizeDeps.include` in `vitest.component.config.ts` lists it so a cold CI cache
+  does not hit that.
 - **Remount on story change.** MSW handlers reset per story; React state does not.
   `.storybook/preview.tsx` keys the decorator with `storyId` for that reason.
-- **Two runners.** `pnpm test:storybook` runs the surviving `play` stories,
-  `pnpm test:component` everything else. Each pays its own browser startup.
+- **Two runners.** `pnpm test:storybook` renders every story as a smoke check,
+  `pnpm test:component` runs every claim. Each pays its own browser startup.
 
 ### Level 4: Executable story owns one user journey
 
@@ -374,7 +423,7 @@ component-tier projects in CI:
 
 ```bash
 pnpm test:component    # claims in src/**/*.test.tsx, real Chromium
-pnpm test:storybook    # every story renders, plus surviving play fns
+pnpm test:storybook    # every story renders (smoke check)
 ```
 
 The Storybook runner mounts the catalogue entries, so a render that throws fails the
@@ -668,7 +717,7 @@ pnpm install
 
 pnpm test                  # unit + integration, offline, no model needed
 pnpm test:component        # component claims in headless Chromium
-pnpm test:storybook        # every story renders, plus surviving play functions
+pnpm test:storybook        # every story renders (smoke check)
 pnpm test:e2e              # browser journeys, route mocks or HAR replay
 pnpm test:e2e:antipattern  # duplicate browser mechanics, opt-in
 pnpm typecheck             # regenerates the route tree, then tsc

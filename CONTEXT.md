@@ -33,7 +33,8 @@ The repository uses four test levels. Each level owns one job.
    Tests server orchestration and upstream contracts with mocked adapters.
 3. `Component`
    Tests the variation matrix of one surface in Vitest browser mode.
-   Storybook owns the states; `src/**/*.test.tsx` owns the claims about them.
+   Storybook shows the states; `src/**/*.test.tsx` owns the claims about them.
+   Both read the same `*.test-data.ts`; a test never imports the stories.
    See README → Where the claim lives.
 4. `Executable story`
    Tests one user journey across surfaces in Playwright. Split by what each spec
@@ -167,8 +168,7 @@ what used to hide as ad-hoc `useState` in `Chat.tsx`.
 - An executable story does not re-assert the variation matrix.
 - Shared mocks live in one place when more than one level depends on them.
 - Living documentation comes from real test runs, not hand-written prose.
-- A level only owns what it asserts. A story with no `play` function is
-  documentation, not coverage.
+- A level only owns what it asserts. A story is documentation, not coverage.
 - Generic table mechanics are owned once, by the component tier — never once per
   entity in the browser.
 - A page object never hides an assertion or makes generic mechanics free to repeat.
