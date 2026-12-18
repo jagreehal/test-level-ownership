@@ -10,8 +10,9 @@ import '../src/style.css'
  * never import stories, so they do not use these. See README → Where the claim lives.
  *
  * msw-storybook-addon v3 takes a worker factory rather than a module-scope
- * initialize() call. Stories still declare handlers via
- * `parameters.msw.handlers`, and the loader applies them per story.
+ * initialize() call. The worker starts with no initial handlers; a story lists
+ * its handlers in `parameters.msw`, and the loader resets the worker and applies
+ * them with `worker.use()` before each story.
  *
  * `key={storyId}` remounts the tree on every story change (and on Reload) so
  * Chat message state, table selection, and other local state do not leak between

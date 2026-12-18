@@ -1,4 +1,4 @@
-import { afterAll, afterEach, beforeAll } from 'vitest'
+import { afterEach, beforeAll } from 'vitest'
 // Renders each test's component and removes it before the next.
 import 'vitest-browser-react'
 // The production stylesheet, so visibility and layout match the app.
@@ -9,8 +9,7 @@ import { worker } from './src/msw/browser'
 // its handler with `worker.use(...)`; it is removed after the test. Tests render
 // components themselves and never import stories. See README → Where the claim lives.
 
-beforeAll(() => worker.start({ onUnhandledRequest: 'bypass', quiet: true }))
+beforeAll(() => worker.start({ onUnhandledFrame: 'bypass', quiet: true }))
 
+// No worker.stop(): the page isolates each test file's network, so stopping buys nothing.
 afterEach(() => worker.resetHandlers())
-
-afterAll(() => worker.stop())

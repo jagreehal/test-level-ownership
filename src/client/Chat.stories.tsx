@@ -35,21 +35,21 @@ async function ask(canvasElement: HTMLElement, text: string) {
 export const Empty: Story = {}
 
 export const TextReply: Story = {
-  parameters: { msw: { handlers: [chatHandler('general')] } },
+  parameters: { msw: [chatHandler('general')] },
   play: ({ canvasElement }) => ask(canvasElement, questions.food),
 }
 
 export const WeatherJourney: Story = {
-  parameters: { msw: { handlers: [chatHandler('weather')] } },
+  parameters: { msw: [chatHandler('weather')] },
   play: ({ canvasElement }) => ask(canvasElement, questions.weather),
 }
 
 export const BudgetJourney: Story = {
-  parameters: { msw: { handlers: [chatHandler('booking')] } },
+  parameters: { msw: [chatHandler('booking')] },
   play: ({ canvasElement }) => ask(canvasElement, questions.budget),
 }
 
 export const ProviderError: Story = {
-  parameters: { msw: { handlers: [chatHandler('error')] } },
+  parameters: { msw: [chatHandler('error')] },
   play: ({ canvasElement }) => ask(canvasElement, questions.hello),
 }

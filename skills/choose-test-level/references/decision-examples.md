@@ -42,6 +42,7 @@ The test shapes travel across frameworks; the file names do not.
 | Fake cross-route navigation in a component harness | Own navigation at End-to-end |
 | Assert inside a story's `play` function | Reach the state in the story; own the claim in the component test file |
 | Add a story for each behaviour ("search ignores whitespace") | Keep stories for states a person opens; own behaviours in tests |
+| Assert that a request was sent with a given header or body | Make the mocked endpoint reject a bad request as the server would; assert the outcome |
 | `vi.mock` a child component to isolate its parent | Render the real children; pass data and handlers as props |
 | Stabilize a selection race with browser waits | Extract and own the state transition at Unit |
 | Automate every validation in a manual script as one journey | Split the script into atomic claims, then classify each |

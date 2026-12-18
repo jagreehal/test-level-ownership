@@ -1,5 +1,5 @@
 import { simulateReadableStream } from 'ai'
-import { http, HttpResponse } from 'msw'
+import { http, HttpResponse } from 'msw/http'
 import { bookingReply, textReply, UI_STREAM_HEADERS, type UIChunk, weatherReply } from './ui-stream'
 
 /**

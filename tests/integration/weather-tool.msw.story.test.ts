@@ -1,5 +1,5 @@
 import { story } from 'executable-stories-vitest'
-import { http, HttpResponse } from 'msw'
+import { http, HttpResponse } from 'msw/http'
 import { setupServer } from 'msw/node'
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest'
 import { WEATHER_PROVIDER_OK } from '../../src/msw/handlers'
