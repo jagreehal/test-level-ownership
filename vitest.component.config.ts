@@ -24,6 +24,8 @@ export default defineConfig({
     name: 'component',
     include: ['src/**/*.test.tsx'],
     setupFiles: ['./vitest.component.setup.ts'],
+    // Spies (URL.createObjectURL, anchor clicks) must not reach the next test.
+    restoreMocks: true,
     browser: {
       enabled: true,
       headless: true,

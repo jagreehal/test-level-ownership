@@ -916,7 +916,7 @@
   },
   "tests/integration/bookings-api.msw.story.test.ts": {
     "anti-slop/require-readable-spacing": {
-      "count": 3
+      "count": 2
     },
     "typescript/strict-boolean-expressions": {
       "count": 1
@@ -938,7 +938,7 @@
   },
   "tests/integration/travellers-api.msw.story.test.ts": {
     "anti-slop/require-readable-spacing": {
-      "count": 3
+      "count": 2
     },
     "typescript/strict-boolean-expressions": {
       "count": 1

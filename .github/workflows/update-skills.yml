@@ -1,0 +1,41 @@
+name: Update skills
+
+# Keeps the installed agent skills (.agents/skills, skills-lock.json) at their
+# published versions and opens a pull request when any changed.
+on:
+  schedule:
+    - cron: '0 6 * * 1' # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - run: npx --yes skills update --project --yes
+
+      - name: Open a pull request if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A .agents .claude skills-lock.json
+          if git diff --cached --quiet; then
+            echo "Skills are up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C chore/update-skills
+          git commit -m "chore: update installed skills"
+          git push --force origin chore/update-skills
+          gh pr view chore/update-skills --json state --jq .state | grep -q OPEN ||
+            gh pr create --title "chore: update installed skills" \
+              --body "Updated by \`npx skills update\`. Review the skill diffs before merging."

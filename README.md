@@ -197,6 +197,10 @@ needs any of those, it is not a unit test.
 ### Level 2: Integration owns orchestration and the upstream contract
 
 Run the real `getWeather` fetch-and-parse path against an MSW provider response.
+A handler describes the provider from the provider's side: when this request arrives,
+answer with that. Each test adds the behaviour it needs with `server.use()`, and
+`server.resetHandlers()` removes it afterwards. `onUnhandledFrame: 'error'` fails a
+test that makes a request no handler describes.
 Check the mapping, fixture/schema agreement, and upstream failure handling. The local
 schema check cannot detect a provider change until you update the schema or check a
 live response.
@@ -363,6 +367,22 @@ Version-sensitive, each one cost an afternoon:
   browser test reloaded the page mid-run (`Vite unexpectedly reloaded a test`).
   `optimizeDeps.include` in `vitest.component.config.ts` lists it so a cold CI cache
   does not hit that.
+- **Hold a pending state with a promise you resolve.** Pass a fake that returns
+  `new Promise((resolve) => { answer = resolve })`, assert the disabled button or the
+  spinner, call `answer(rows)`, then assert what follows. A story that only shows the
+  pending state uses a promise that never resolves.
+- **Check a download by its Blob.** Spy on `URL.createObjectURL` to keep the Blob and
+  on `HTMLAnchorElement.prototype.click` to stop the save, then read `await blob.text()`.
+  Set `restoreMocks: true` in the component config so the spies do not reach the next test.
+- **Count elements with `expect.poll`.** `expect.element` takes one locator. For a row
+  count, poll it: `await expect.poll(() => page.getByRole('row').elements().length).toBe(26)`.
+- **Default the props in one `render` helper.** It fills in the usual props, wraps the
+  injected server call in `vi.fn`, and returns the spy. Locators can sit at module scope:
+  they are lazy and resolve when used.
+- **Under Next.js, give the browser a `process.env`.** Code that reads it at module scope
+  throws in the browser project; `define: { 'process.env': {} }` in the component config
+  matches what Next provides. Exclude `src/**/*.test.tsx` from the Node config so the two
+  runners do not collect each other's files.
 - **Remount on story change.** MSW handlers reset per story; React state does not.
   `.storybook/preview.tsx` keys the decorator with `storyId` for that reason.
 - **Two runners.** `pnpm test:storybook` renders every story as a smoke check,
@@ -642,6 +662,25 @@ Use this summary to review a proposed test's scope.
 - Reuse fixtures from `src/msw/ui-stream.ts` and HTTP handlers from `src/msw/handlers.ts`
   before adding payloads.
 - Use Playwright route mocks for authored responses and HAR replay for captured regressions.
+
+With MSW (the names are from its docs):
+
+- **Write handlers from the server's side.** A handler is network behaviour: when
+  request X arrives, answer Y. The code under test makes a real request and does not
+  know it was intercepted.
+- **Initial handlers are the happy path; a test adds overrides.** `src/msw/handlers.ts`
+  holds the successful answers. A test prepends an error or a variant with
+  `server.use()` or `worker.use()`, a story lists its own in `parameters.msw`, and
+  `resetHandlers()` removes them so the next test starts from the happy path.
+- **Do not assert on the intercepted request.** Assert how the code reacts to the
+  answer. To check a header or a body, make the handler reject a bad request as the
+  server would: the bookings handler answers 401 without `x-viewer-id`, and the test
+  expects rows.
+- **Fail on requests nobody described.** Node tests listen with
+  `onUnhandledFrame: 'error'`. Storybook and the component tests use `'bypass'`,
+  because the browser also loads the page's own modules and assets.
+- **Keep handlers from drifting.** Each fixture is parsed by the boundary schema in an
+  anti-drift test, and the chat fixtures share one stream format.
 
 Shared fixtures keep every tier on one stream format. Chat specs assert against an
 authored stream or a recording, which keeps this suite deterministic. A product built

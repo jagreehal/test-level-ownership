@@ -1,5 +1,5 @@
 import { story } from 'executable-stories-vitest'
-import { http, HttpResponse } from 'msw'
+import { http, HttpResponse } from 'msw/http'
 import { setupServer } from 'msw/node'
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest'
 import { BookingsResponse, fetchBookings } from '../../src/client/bookings-client'
@@ -62,20 +62,22 @@ describe('Bookings client (integration · MSW)', () => {
   it('sends the viewer identity as a header, not a query parameter', async ({ task }) => {
     story.init(task)
     story.tag(['integration', 'contract'])
-    story.given('a request interceptor that records what was sent')
-    let seenHeader: string | null = null
+    story.given('an endpoint that, like the real one, answers 401 without the viewer header')
+    // The handler rejects a bad request as the server would. The test then
+    // asserts the outcome, not the intercepted request.
     server.use(
-      http.get('*/api/bookings', ({ request }) => {
-        seenHeader = request.headers.get('x-viewer-id')
-        return HttpResponse.json(WIRE_OK)
-      }),
+      http.get('*/api/bookings', ({ request }) =>
+        request.headers.get('x-viewer-id') === 'agent-north'
+          ? HttpResponse.json(WIRE_OK)
+          : new HttpResponse(null, { status: 401 }),
+      ),
     )
 
     story.when('fetchBookings runs')
-    await fetchBookings('agent-north', { baseUrl: 'http://localhost' })
+    const result = await fetchBookings('agent-north', { baseUrl: 'http://localhost' })
 
     story.then('identity travels in the header — a query param would be trivially editable')
-    expect(seenHeader).toBe('agent-north')
+    expect(result.bookings).toHaveLength(1)
   })
 
   it('the mock honours the boundary contract (anti-drift)', async ({ task }) => {

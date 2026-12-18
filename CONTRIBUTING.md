@@ -101,7 +101,8 @@ Does not own:
 - Mock at the seam you do not own.
 - Reuse shared fixtures before writing a new one-off payload.
 - Put chat stream fixtures in `src/msw/ui-stream.ts`.
-- Put reusable HTTP handlers in `src/msw/handlers.ts`.
+- Put reusable HTTP handlers in `src/msw/handlers.ts`. Import `http` and `HttpResponse` from `msw/http` (MSW 3).
+- Add a test's own network behaviour with `server.use()` or `worker.use()`; assert how the code reacts, not what the request contained.
 - Use Playwright route mocks when the browser journey matters.
 - Use HAR replay when you need a real captured conversation or a production regression.
 

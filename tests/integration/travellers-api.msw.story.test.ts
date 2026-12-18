@@ -1,5 +1,5 @@
 import { story } from 'executable-stories-vitest'
-import { http, HttpResponse } from 'msw'
+import { http, HttpResponse } from 'msw/http'
 import { setupServer } from 'msw/node'
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest'
 import { TravellersResponse, fetchTravellers } from '../../src/client/travellers-client'
@@ -40,15 +40,16 @@ describe('Travellers client (integration · MSW)', () => {
   it('sends the viewer identity as a header', async ({ task }) => {
     story.init(task)
     story.tag(['integration', 'contract'])
-    let seenHeader: string | null = null
+    // The handler answers 401 without the header, as the real endpoint does.
     server.use(
-      http.get('*/api/travellers', ({ request }) => {
-        seenHeader = request.headers.get('x-viewer-id')
-        return HttpResponse.json(WIRE_OK)
-      }),
+      http.get('*/api/travellers', ({ request }) =>
+        request.headers.get('x-viewer-id') === 'agent-north'
+          ? HttpResponse.json(WIRE_OK)
+          : new HttpResponse(null, { status: 401 }),
+      ),
     )
-    await fetchTravellers('agent-north', { baseUrl: 'http://localhost' })
-    expect(seenHeader).toBe('agent-north')
+    const result = await fetchTravellers('agent-north', { baseUrl: 'http://localhost' })
+    expect(result.travellers).toHaveLength(1)
   })
 
   it('the mock honours the boundary contract (anti-drift)', async ({ task }) => {

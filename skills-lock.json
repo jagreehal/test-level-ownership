@@ -71,8 +71,8 @@
       "sourceType": "github"
     },
     "playwright-executable-stories": {
-      "commit": "d1bbd0f3ecc88a82bc9726b8a6bd3b2844872919",
-      "computedHash": "d06cbef07978d2f93f4b108ea8296e3650ad4ce4b19905e51d638833ada830e1",
+      "commit": "a5c58fdfeab4b9c9917b2b5b9b27abbd79997d15",
+      "computedHash": "828f94a35434db9b689c1a78e029ec98a3ba993d23350d15afa5c54937108ef2",
       "skillPath": "skills/playwright-executable-stories/SKILL.md",
       "source": "jagreehal/playwright-cookbook",
       "sourceType": "github"
@@ -113,8 +113,8 @@
       "sourceType": "github"
     },
     "playwright-network-mocking": {
-      "commit": "d1bbd0f3ecc88a82bc9726b8a6bd3b2844872919",
-      "computedHash": "5345dc731401802cfa91bc0eb79c36ef45d0b2de899654064f697e3fb3fbca52",
+      "commit": "a5c58fdfeab4b9c9917b2b5b9b27abbd79997d15",
+      "computedHash": "365a3312243b6bd682f962feb3fa40cb28ca3c7fd09008a13822b775d609055e",
       "skillPath": "skills/playwright-network-mocking/SKILL.md",
       "source": "jagreehal/playwright-cookbook",
       "sourceType": "github"
